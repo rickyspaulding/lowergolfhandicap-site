@@ -1,0 +1,20 @@
+# Lower Golf Handicap
+> Free golf handicap calculator and putting tips to help golfers lower their handicap.
+
+## Tools
+- [Free Golf Handicap Calculator](https://lowergolfhandicap.com/#calculator): estimates a Handicap Index from recent rounds using the World Handicap System method.
+- [4-week drill plan](https://lowergolfhandicap.com/drill-plan.html): printable drills for putting, approach shots, driving, and penalties.
+
+## Putting guides
+- [How to Stop 3-Putting: 3 Lag Putting Drills](https://lowergolfhandicap.com/how-to-stop-3-putting-lag-putting-drills/)
+- [Putting Stroke Tips](https://lowergolfhandicap.com/putting-stroke-tips-smooth-repeatable/)
+- [Pre-Round Putting Warmup](https://lowergolfhandicap.com/pre-round-putting-warmup-routine/)
+
+## Questions answered
+- [How Many Putts Per Round Should a 15-Handicap Have?](https://lowergolfhandicap.com/how-many-putts-per-round-15-handicap/)
+- [How Is a Golf Handicap Calculated?](https://lowergolfhandicap.com/how-is-a-golf-handicap-calculated/)
+- [How Long Should You Practice Putting Each Day?](https://lowergolfhandicap.com/how-long-should-you-practice-putting-each-day/)
+
+## Also on this site
+- [Putting tips](https://lowergolfhandicap.com/blog/)
+- [Privacy](https://lowergolfhandicap.com/privacy/)

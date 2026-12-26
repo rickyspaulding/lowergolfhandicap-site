@@ -1,0 +1,22 @@
+/* Kit signup — the only place that connects the email form.
+   Kit is not set up yet. Leave kitFormAction as an empty string and the
+   form will not submit. Nothing the visitor types is sent or stored.
+
+   When the Kit form exists:
+   1. Open the form in Kit → Embed → HTML.
+   2. Paste the form's action URL (it must start with https://) into kitFormAction.
+   3. Keep the email field name email_address. The site already uses that name.
+   4. Set lessonsFieldName to the Kit custom field that should record the
+      optional "virtual golf lessons" checkbox. Kit's free plan can tag subscribers.
+   5. Set kitFormId and kitFormIdField only if the embed HTML includes a hidden
+      id field. Most Kit embeds only need the action URL.
+   6. planUrl is where the placeholder message sends people until a 30-day PDF exists.
+*/
+window.LGH_CONFIG = {
+  kitFormAction: "",
+  kitFormId: "",
+  kitFormIdField: "form_id",
+  lessonsFieldName: "lessons_waitlist",
+  lessonsFieldValue: "yes",
+  planUrl: "/drill-plan.html"
+};

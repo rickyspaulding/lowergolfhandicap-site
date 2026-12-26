@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Golf Handicap Calculator | Lower Golf Handicap</title>
+<meta name="description" content="Free, simple golf handicap calculator. Enter your recent rounds to get an estimated handicap index, then get one drill and a few training aids for where you lose the most strokes.">
+<link rel="canonical" href="https://lowergolfhandicap.com/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#14382b">
+<!-- TODO(Ricky): paste the code from Pinterest > Settings > Claimed accounts > Claim website > "Add HTML tag" -->
+<meta name="p:domain_verify" content="PINTEREST_VERIFICATION_CODE_HERE">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lower Golf Handicap">
+<meta property="og:title" content="Free Golf Handicap Calculator">
+<meta property="og:description" content="Enter your recent rounds and get an estimated handicap index, plus one drill for where you lose the most strokes.">
+<meta property="og:url" content="https://lowergolfhandicap.com/">
+<meta property="og:image" content="https://lowergolfhandicap.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Golf Handicap Calculator">
+<meta name="twitter:description" content="Enter your recent rounds and get an estimated handicap index, plus one drill for where you lose the most strokes.">
+<meta name="twitter:image" content="https://lowergolfhandicap.com/assets/og-image.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "WebSite", "@id": "https://lowergolfhandicap.com/#site", "name": "Lower Golf Handicap", "url": "https://lowergolfhandicap.com/",
+     "description": "On the journey from 18.2 to Scratch. A free golf handicap calculator and simple drills.",
+     "publisher": {"@id": "https://lowergolfhandicap.com/#ricky"}},
+    {"@type": "Person", "@id": "https://lowergolfhandicap.com/#ricky", "name": "Ricky Spaulding", "url": "https://lowergolfhandicap.com/#about",
+     "description": "Golfer who went from an 18.2 handicap to a 4 (best), currently a 7, working back toward scratch.",
+     "sameAs": ["https://www.pinterest.com/lowergolfhandicap/", "https://www.instagram.com/lowergolfhandicap/", "https://www.amazon.com/shop/swissarmykn01"]},
+    {"@type": "WebApplication", "name": "Free Golf Handicap Calculator", "url": "https://lowergolfhandicap.com/#calculator",
+     "applicationCategory": "SportsApplication", "operatingSystem": "Any", "isAccessibleForFree": true,
+     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+     "description": "Estimates a World Handicap System index from your recent rounds (score, course rating and slope)."}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/" aria-label="Lower Golf Handicap home">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#14382b"/><path d="M12 31.2c2.4.9 4.8 1.4 8 1.4s5.6-.5 8-1.4" fill="none" stroke="#d7b56d" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="28.4" r="2.15" fill="#f4efe4"/><path d="M20 27.4V10.4" stroke="#f4efe4" stroke-width="1.7" stroke-linecap="round"/><path d="M20.7 10.7l8.4 3.5-8.4 3.3z" fill="#c4554a"/></svg>
+      <span class="word"><span class="word-main">Lower Golf</span><span class="word-sub">Handicap</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle-bars"></span><span class="sr">Menu</span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="/#calculator" aria-current="page">Calculator</a>
+      <a href="/blog/">Putting tips</a>
+      <a href="/drill-plan.html">Drill plan</a>
+      <a href="/#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+  <section class="mast">
+    <img class="mast-photo" src="/assets/photos/hero-golden.webp" width="1600" height="980" alt="A putting green in warm evening light, with a red flag and trees beyond the hole." fetchpriority="high" decoding="async">
+    <div class="mast-shade"></div>
+    <div class="mast-inner">
+      <p class="eyebrow">From 18.2 toward scratch</p>
+      <h1>Lower your handicap, one putt at a time</h1>
+      <p class="sub">A free handicap estimate from your recent rounds, then one drill for the strokes you actually lose.</p>
+      <a class="btn light" href="#calculator">Calculate my handicap</a>
+    </div>
+  </section>
+
+  <div class="stage">
+    <section class="card calc-card" id="calculator" aria-labelledby="calc-h">
+      <p class="section-kicker">Free calculator</p>
+      <h2 id="calc-h">Enter your recent rounds</h2>
+      <p class="hint">Course rating and slope are on the scorecard, usually next to the tees you played. Don't know them? Leave them blank and we'll use <strong>72 rating / 113 slope</strong> (an average course), which is less accurate.</p>
+      <form id="calc-form" novalidate>
+        <table class="rounds">
+          <thead><tr><th scope="col">#</th><th scope="col">Score</th><th scope="col">Rating</th><th scope="col">Slope</th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
+          <tbody id="rounds"></tbody>
+        </table>
+        <button type="button" class="btn ghost" id="add-round">+ Add another round</button>
+        <p class="hint small">Use at least 3 rounds. More rounds (up to 20) give a better estimate.</p>
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <button type="submit" class="btn wide">Calculate my handicap</button>
+      </form>
+    </section>
+
+    <section id="result" class="card result" hidden aria-live="polite">
+      <p class="label">Your estimated handicap</p>
+      <p id="r-index" class="big">–</p>
+      <p id="r-how" class="hint small"></p>
+      <p id="r-default" class="hint small" hidden>Some rounds used the default 72 / 113. Add the real rating and slope for a better number.</p>
+      <p class="hint small">This is an estimate, not an official Handicap Index®. For an official one, join a club through your golf association (GHIN in the U.S.).</p>
+    </section>
+
+    <section id="leak" class="card" hidden aria-labelledby="leak-h">
+      <h2 id="leak-h">Where do you lose the most strokes?</h2>
+      <p class="hint">Optional. Pick one and I'll give you one drill to start with.</p>
+      <div class="choices" role="group" aria-label="Where you lose the most strokes">
+        <button type="button" class="choice" data-leak="putting">Putting</button>
+        <button type="button" class="choice" data-leak="approach">Approach shots</button>
+        <button type="button" class="choice" data-leak="tee">Driving</button>
+        <button type="button" class="choice" data-leak="penalties">Penalties</button>
+      </div>
+      <div id="plan" hidden>
+        <h3>Your drill</h3>
+        <p id="p-drill"></p>
+        <p id="p-guide" class="hint"></p>
+        <h3>Training aids that help</h3>
+        <ul id="p-aids" class="aids"></ul>
+        <p class="disclosure">#ad — As an Amazon Associate I earn from qualifying purchases.</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="section" aria-labelledby="tips-h">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">From the journal</p>
+        <h2 id="tips-h">Putting tips</h2>
+      </div>
+      <a href="/blog/">All putting tips</a>
+    </div>
+    <p class="hint">Short guides on 3-putts, your stroke, and how a handicap is calculated.</p>
+    <div class="card-grid">
+      <a class="post-card" href="/how-to-stop-3-putting-lag-putting-drills/">
+        <img src="/assets/photos/flag-green.webp" width="1400" height="900" alt="A yellow flagstick on a closely mown putting green." loading="lazy" decoding="async">
+        <div><span class="tag">Drills</span><h3>How to Stop 3-Putting: 3 Lag Putting Drills for Distance Control</h3><span class="meta">6 min read</span></div>
+      </a>
+      <a class="post-card" href="/putting-stroke-tips-smooth-repeatable/">
+        <img src="/assets/photos/swing.webp" width="1400" height="900" alt="A golfer mid-swing on a fairway, shown from the waist down, with the ball in the air." loading="lazy" decoding="async">
+        <div><span class="tag">Drills</span><h3>Putting Stroke Tips: How to Build a Smooth, Repeatable Putting Stroke</h3><span class="meta">6 min read</span></div>
+      </a>
+      <a class="post-card" href="/pre-round-putting-warmup-routine/">
+        <img src="/assets/photos/ball-tee.webp" width="1400" height="900" alt="A white golf ball on a tee in warm light, with a soft green behind it." loading="lazy" decoding="async">
+        <div><span class="tag">Drills</span><h3>Pre-Round Putting Warmup: A Simple 10-Minute Routine Before You Tee Off</h3><span class="meta">5 min read</span></div>
+      </a>
+      <a class="post-card" href="/how-many-putts-per-round-15-handicap/">
+        <img src="/assets/photos/ball-grass.webp" width="1400" height="900" alt="A single white golf ball sitting on short green grass." loading="lazy" decoding="async">
+        <div><span class="tag">Q&amp;A</span><h3>How Many Putts Per Round Should a 15-Handicap Have?</h3><span class="meta">5 min read</span></div>
+      </a>
+      <a class="post-card" href="/how-is-a-golf-handicap-calculated/">
+        <img src="/assets/photos/pines-green.webp" width="1400" height="900" alt="A wide golf green among pines, with water along the right side." loading="lazy" decoding="async">
+        <div><span class="tag">Q&amp;A</span><h3>How Is a Golf Handicap Calculated?</h3><span class="meta">4 min read</span></div>
+      </a>
+      <a class="post-card" href="/how-long-should-you-practice-putting-each-day/">
+        <img src="/assets/photos/green-water.webp" width="1400" height="900" alt="A putting green beside a pond, with a white flag and trees." loading="lazy" decoding="async">
+        <div><span class="tag">Q&amp;A</span><h3>How Long Should You Practice Putting Each Day?</h3><span class="meta">4 min read</span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="signup-band email" id="signup" aria-labelledby="email-h">
+    <div class="book" aria-hidden="true">
+      <p class="book-kicker">Free plan</p>
+      <p class="book-title">Lower Your Handicap in 30 Days</p>
+      <p class="book-rule"></p>
+      <p class="book-note">Putting drills<br>15 minutes a day</p>
+    </div>
+    <div>
+      <p class="signup-note">Email signup isn't connected yet. Nothing you type is sent or stored.</p>
+      <h2 id="email-h" data-signup-title>Find out what's costing you strokes, then fix it in 30 days.</h2>
+      <p class="hint" data-signup-body>Use the free handicap calculator, then get the <strong>Lower Your Handicap in 30 Days</strong> putting plan by email.</p>
+      <form class="signup-form" method="post" action="" onsubmit="return false">
+        <div class="email-row">
+          <label class="sr" for="email">Email address</label>
+          <input id="email" name="email_address" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <button type="submit" class="btn light" data-signup-button>Get the free plan</button>
+        </div>
+        <label class="check"><input type="checkbox" data-lessons value="yes"> Tell me when virtual golf lessons are available</label>
+      </form>
+      <p class="hint small" data-signup-fine>You can unsubscribe anytime.</p>
+      <p class="hint small">You can also <a href="/drill-plan.html">read the free 4-week drill plan</a> on this site.</p>
+      <p class="email-msg" data-signup-msg role="status" hidden></p>
+    </div>
+  </section>
+
+  <section class="section" id="gifts" aria-labelledby="gifts-h">
+    <p class="section-kicker">Amazon storefront</p>
+    <h2 id="gifts-h">Gift guide</h2>
+    <p class="hint">Five lists from my Amazon Storefront. Prices change, so check the current price on Amazon.</p>
+    <ul class="gift-grid">
+      <li><a class="gift" href="https://www.amazon.com/shop/swissarmykn01/list/YXKUNLQJU2S2" rel="sponsored noopener" target="_blank"><img src="/assets/photos/fairway-morning.webp" width="1400" height="900" alt="A sunlit fairway with trees and distant hills." loading="lazy" decoding="async"><span class="gift-body"><span class="tag">List</span><strong>Golf Gifts for the Golfer Who Has Everything</strong><em>Gift ideas from the storefront.</em></span></a></li>
+      <li><a class="gift" href="https://www.amazon.com/shop/swissarmykn01/list/1AY8P26ADQE9T" rel="sponsored noopener" target="_blank"><img src="/assets/photos/swing.webp" width="1400" height="900" alt="A golf swing on short grass, cropped above the shoulders." loading="lazy" decoding="async"><span class="gift-body"><span class="tag">List</span><strong>Training Aids That Actually Lower Your Handicap</strong><em>Training aids for tempo, contact, and practice at home or on the range.</em></span></a></li>
+      <li><a class="gift" href="https://www.amazon.com/shop/swissarmykn01/list/1NHTITTL35M1B" rel="sponsored noopener" target="_blank"><img src="/assets/photos/flag-green.webp" width="1400" height="900" alt="A yellow flag on an empty putting green." loading="lazy" decoding="async"><span class="gift-body"><span class="tag">List</span><strong>Putting Practice</strong><em>Mats, trainers, and alignment aids for putting practice at home.</em></span></a></li>
+      <li><a class="gift" href="https://www.amazon.com/shop/swissarmykn01/list/39H5DBW0NTX0Y" rel="sponsored noopener" target="_blank"><img src="/assets/photos/pines-green.webp" width="1400" height="900" alt="A golf green framed by tall pines under a blue sky." loading="lazy" decoding="async"><span class="gift-body"><span class="tag">List</span><strong>Home Simulator &amp; Launch Monitor Setup</strong><em>Launch monitor, mat, and net ideas for a home setup.</em></span></a></li>
+      <li><a class="gift" href="https://www.amazon.com/shop/swissarmykn01/list/1K3EJJ1IO077J" rel="sponsored noopener" target="_blank"><img src="/assets/photos/ball-tee.webp" width="1400" height="900" alt="A golf ball teed up on dewy grass in the sun." loading="lazy" decoding="async"><span class="gift-body"><span class="tag">List</span><strong>What's Actually in My Bag</strong><em>Rangefinder, balls, tees, and the other gear I carry.</em></span></a></li>
+    </ul>
+    <p class="disclosure">#ad — As an Amazon Associate I earn from qualifying purchases.</p>
+  </section>
+
+  <section class="about-split" id="about" aria-labelledby="about-h">
+    <img src="/assets/photos/fairway-morning.webp" width="1400" height="900" alt="Morning light across a wide fairway, with trees casting long shadows." loading="lazy" decoding="async">
+    <div class="about-copy">
+      <p class="section-kicker">The person behind the calculator</p>
+      <h2 id="about-h">About</h2>
+      <p>I'm Ricky. I went from an 18.2 to a 4 with these drills, slipped back to a 7 when life got busy, and I'm working my way down again with the same plan.</p>
+      <p>I built the free handicap calculator on this site to help golfers see where their strokes are going.</p>
+      <p class="links">
+        <a href="https://www.amazon.com/shop/swissarmykn01" rel="sponsored noopener" target="_blank">Amazon Storefront</a>
+        <a href="https://www.pinterest.com/lowergolfhandicap/" rel="me noopener" target="_blank">Pinterest</a>
+        <a href="https://www.instagram.com/lowergolfhandicap/" rel="me noopener" target="_blank">Instagram</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-grid">
+    <a class="brand" href="/" aria-label="Lower Golf Handicap home">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#f4efe4"/><path d="M12 31.2c2.4.9 4.8 1.4 8 1.4s5.6-.5 8-1.4" fill="none" stroke="#d7b56d" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="28.4" r="2.15" fill="#14382b"/><path d="M20 27.4V10.4" stroke="#14382b" stroke-width="1.7" stroke-linecap="round"/><path d="M20.7 10.7l8.4 3.5-8.4 3.3z" fill="#c4554a"/></svg>
+      <span class="word"><span class="word-main">Lower Golf</span><span class="word-sub">Handicap</span></span>
+    </a>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/#calculator">Handicap calculator</a>
+      <a href="/blog/">Putting tips</a>
+      <a href="/drill-plan.html">Drill plan</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="https://www.amazon.com/shop/swissarmykn01" rel="sponsored noopener" target="_blank">Amazon Storefront</a>
+    </nav>
+    <p class="disclosure">#ad — As an Amazon Associate I earn from qualifying purchases. Scores you enter in the calculator stay in your browser and are never sent or stored.</p>
+  </div>
+</footer>
+<script src="/assets/nav.js"></script>
+<script src="/assets/config.js"></script>
+<script src="/assets/calc.js"></script>
+<script src="/assets/signup.js"></script>
+<script src="/assets/app.js"></script>
+</body>
+</html>

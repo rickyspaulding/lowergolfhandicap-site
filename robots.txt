@@ -1,0 +1,58 @@
+# Public pages are open to search engines and answer engines.
+# Source notes and tests are not pages.
+
+User-agent: *
+Allow: /
+Disallow: /content/
+Disallow: /scripts/
+Disallow: /tests/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /content/
+Disallow: /scripts/
+Disallow: /tests/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /content/
+Disallow: /scripts/
+Disallow: /tests/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /content/
+Disallow: /scripts/
+Disallow: /tests/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /content/
+Disallow: /scripts/
+Disallow: /tests/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /content/
+Disallow: /scripts/
+Disallow: /tests/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /content/
+Disallow: /scripts/
+Disallow: /tests/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /content/
+Disallow: /scripts/
+Disallow: /tests/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /content/
+Disallow: /scripts/
+Disallow: /tests/
+
+Sitemap: https://lowergolfhandicap.com/sitemap.xml

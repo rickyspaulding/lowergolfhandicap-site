@@ -1,0 +1,10 @@
+{
+  "name": "lowergolfhandicap",
+  "private": true,
+  "description": "Static site for lowergolfhandicap.com",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node tests/calc.test.js",
+    "check": "node scripts/check.mjs"
+  }
+}
