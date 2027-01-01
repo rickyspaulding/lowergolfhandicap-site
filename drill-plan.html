@@ -60,8 +60,8 @@
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="/" aria-label="Lower Golf Handicap home">
-      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#14382b"/><path d="M12 31.2c2.4.9 4.8 1.4 8 1.4s5.6-.5 8-1.4" fill="none" stroke="#d7b56d" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="28.4" r="2.15" fill="#f4efe4"/><path d="M20 27.4V10.4" stroke="#f4efe4" stroke-width="1.7" stroke-linecap="round"/><path d="M20.7 10.7l8.4 3.5-8.4 3.3z" fill="#c4554a"/></svg>
-      <span class="word"><span class="word-main">Lower Golf</span><span class="word-sub">Handicap</span></span>
+      <img class="mark" src="/assets/brand-mark.svg" alt="">
+      <span class="word"><span class="word-main">Lower Golf</span><span class="word-sub">Handicap</span><span class="brand-tagline">From 18.2 toward scratch.</span></span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle-bars"></span><span class="sr">Menu</span></button>
     <nav class="site-nav" id="site-nav" aria-label="Main"><a href="/#calculator">Calculator</a><a href="/blog/">Putting tips</a><a href="/drill-plan.html" aria-current="page">Drill plan</a><a href="/#about">About</a></nav>
@@ -74,6 +74,21 @@
     <p class="lede">Four weeks, one leak per week. Each day takes 15–20 minutes at home or at the range. Start with the week that matches your biggest leak from the calculator, then do the other weeks in any order. Aim for 4–5 practice days a week. Write your score down every time, because the numbers show whether you&#x27;re improving.</p>
     <div class="actions no-print"><button class="btn" type="button" onclick="window.print()">Print this plan</button><a class="btn ghost" href="/#calculator">Find my biggest leak</a></div>
   </div></section>
+  <section class="interactive-plan wrap card" aria-labelledby="interactive-plan-h">
+    <p class="section-kicker">Your 30-day putting plan</p>
+    <h2 id="interactive-plan-h">Build a daily putting checklist</h2>
+    <p class="hint">Choose a handicap bracket and the time you have. Your four weekly focuses and checked days save in this browser.</p>
+    <form id="putting-plan-form" class="plan-options">
+      <label for="plan-bracket">Current handicap bracket</label>
+      <select id="plan-bracket"><option value="high">20+ handicap</option><option value="mid">10–19 handicap</option><option value="low">0–9 handicap</option></select>
+      <label for="plan-minutes">Practice time per day</label>
+      <select id="plan-minutes"><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="30">30 minutes</option></select>
+      <button class="btn" type="submit">Generate my checklist</button>
+      <button class="btn ghost" id="print-plan" type="button">Print checklist</button>
+    </form>
+    <div id="putting-checklist" class="putting-checklist" aria-live="polite"></div>
+    <p class="tiny">Your checklist stays in this browser. Printing includes the plan and hides these controls.</p>
+  </section>
   <div class="plan wrap">
     <section class="week" id="putting"><p class="eyebrow wk">Week 1</p><h2>Putting: speed and short-putt confidence</h2><p class="muted"><b>Where:</b> Home (carpet or putting mat) or the practice green</p><p>For the longer version of the lag work, read <a href="/how-to-stop-3-putting-lag-putting-drills/">how to stop 3-putting</a>.</p><div class="drill"><h4>1. 4-foot gate</h4><p class="meta">Home or green · 5 min</p><ol><li>Push two tees into the ground (or set two coins on the carpet) just wider than your putter head, about 1 foot in front of the ball, on your line to a hole or cup 4 feet away.</li><li>Putt through the gate. If the ball touches a tee or misses the cup, your count goes back to zero.</li><li>Keep going until you make 10 in a row, or stop after 5 minutes.</li></ol><p class="track"><b>Track:</b> Your best streak of the day (out of 10).</p></div><div class="drill"><h4>2. Lag ladder</h4><p class="meta">Practice green · 8 min (on carpet, use 10, 15 and 20 feet)</p><ol><li>Drop 3 balls at 20, 30 and 40 feet from a hole.</li><li>Putt all 9. A ball scores a point if it stops past the hole and within a putter length of it, or goes in.</li><li>Short putts score zero. The goal is to get the speed right, not to make the putt.</li></ol><p class="track"><b>Track:</b> Points out of 9.</p></div><div class="drill"><h4>3. 3-foot clock</h4><p class="meta">Home or green · 5 min</p><ol><li>Place 6 balls in a circle 3 feet around the hole, like numbers on a clock.</li><li>Make all 6 in a row. A miss sends you back to the start of the circle.</li><li>Use your full pre-putt routine on every putt.</li></ol><p class="track"><b>Track:</b> How many full circles you complete in 5 minutes.</p></div><table class="tracker"><caption>Tracker: write your score each day</caption><thead><tr><th scope="col">Drill</th><th scope="col">Day 1</th><th scope="col">Day 2</th><th scope="col">Day 3</th><th scope="col">Day 4</th><th scope="col">Day 5</th></tr></thead><tbody><tr><th scope="row">4-foot gate</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">Lag ladder</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">3-foot clock</th><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></section><section class="week" id="approach"><p class="eyebrow wk">Week 2</p><h2>Approach shots: solid contact and knowing your yardages</h2><p class="muted"><b>Where:</b> Range (or a hitting mat and net at home for the contact drill)</p><div class="drill"><h4>1. Towel strike</h4><p class="meta">Home mat or range · 6 min</p><ol><li>Lay a folded towel on the ground about 4 inches behind the ball.</li><li>Hit 10 half swings with a mid-iron. If you hit the towel first, the strike was fat.</li><li>When you get 8 of 10 clean, move the towel an inch closer.</li></ol><p class="track"><b>Track:</b> Clean strikes out of 10.</p></div><div class="drill"><h4>2. Know your carry numbers</h4><p class="meta">Range with yardage markers or a launch monitor · 7 min</p><ol><li>Pick 3 clubs, such as a wedge, an 8-iron and a 6-iron.</li><li>Hit 5 smooth shots with each club and note where each one lands. Track the carry, not the roll.</li><li>Throw out the best and worst shot for each club and write down the middle number.</li></ol><p class="track"><b>Track:</b> Your typical carry for each club. Play to that number on the course.</p></div><div class="drill"><h4>3. 9-ball ladder</h4><p class="meta">Range · 7 min</p><ol><li>Pick targets at about 75, 100 and 125 yards.</li><li>Hit 3 balls to each one, going through your full pre-shot routine every time.</li><li>Score 1 point for every ball that finishes within about 10 yards of the target.</li></ol><p class="track"><b>Track:</b> Points out of 9. Try to beat it next time.</p></div><table class="tracker"><caption>Tracker: write your score each day</caption><thead><tr><th scope="col">Drill</th><th scope="col">Day 1</th><th scope="col">Day 2</th><th scope="col">Day 3</th><th scope="col">Day 4</th><th scope="col">Day 5</th></tr></thead><tbody><tr><th scope="row">Towel strike</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">Know your carry numbers</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">9-ball ladder</th><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></section><section class="week" id="driving"><p class="eyebrow wk">Week 3</p><h2>Driving: tempo and finding the fairway</h2><p class="muted"><b>Where:</b> Range, plus a mirror or open space at home for the tempo drill</p><div class="drill"><h4>1. 3-count tempo swings</h4><p class="meta">Home · 5 min (no ball)</p><ol><li>Make slow practice swings with a driver or any club. Count &quot;one-two&quot; on the backswing and &quot;three&quot; as you swing through.</li><li>Hold your finish on every swing until the club stops.</li><li>Do 20 swings. If a mirror is handy, check that you stay balanced at the finish.</li></ol><p class="track"><b>Track:</b> Tick off each day you finish all 20 swings.</p></div><div class="drill"><h4>2. Feet-together drives</h4><p class="meta">Range · 5 min</p><ol><li>Stand with your feet touching and hit 10 balls with a driver at half to three-quarter speed.</li><li>If you lose your balance, you&#x27;re swinging too hard. Slow down until you can hold the finish.</li></ol><p class="track"><b>Track:</b> Balls struck solidly out of 10 while you stay balanced.</p></div><div class="drill"><h4>3. Fairway gate</h4><p class="meta">Range · 8 min</p><ol><li>Pick two targets on the range about 30 yards apart. That&#x27;s your fairway.</li><li>Lay an alignment stick or a club on the ground to check your aim before every shot.</li><li>Hit 10 drives at about 80% speed and count how many finish between the targets.</li><li>When you get 7 of 10, add a little speed.</li></ol><p class="track"><b>Track:</b> Fairways out of 10.</p></div><table class="tracker"><caption>Tracker: write your score each day</caption><thead><tr><th scope="col">Drill</th><th scope="col">Day 1</th><th scope="col">Day 2</th><th scope="col">Day 3</th><th scope="col">Day 4</th><th scope="col">Day 5</th></tr></thead><tbody><tr><th scope="row">3-count tempo swings</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">Feet-together drives</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">Fairway gate</th><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></section><section class="week" id="penalties"><p class="eyebrow wk">Week 4</p><h2>Penalties and course management: stop throwing away strokes</h2><p class="muted"><b>Where:</b> At home with the scorecard or course map, the range, and your next round</p><div class="drill"><h4>1. Hazard map</h4><p class="meta">Home · 15 min, once before your next round</p><ol><li>Use the scorecard, the course website or a GPS app to look at every hole.</li><li>For each tee shot, write down where the trouble is (water, out of bounds, trees) and the safe side of the fairway.</li><li>Pick the club that keeps the trouble out of play, even if it means hitting less than a driver.</li></ol><p class="track"><b>Track:</b> A finished plan for all 18 holes, which you take with you to the course.</p></div><div class="drill"><h4>2. Range &quot;play a round&quot;</h4><p class="meta">Range · 15 min</p><ol><li>Play 9 imaginary holes from your hazard map. Before each shot, say the target and the side you can miss on.</li><li>Switch clubs the way you would on the course: tee shot, then approach.</li><li>A shot that finishes on the trouble side counts as a penalty.</li></ol><p class="track"><b>Track:</b> Imaginary penalties out of 9 holes.</p></div><div class="drill"><h4>3. Penalty tracker</h4><p class="meta">On the course · next 3 rounds</p><ol><li>Mark a small &quot;P&quot; on the scorecard each time you take a penalty stroke.</li><li>After the round, write down what caused each one: tee shot, approach or a risky recovery.</li><li>Compare these numbers with the penalty strokes you entered in the calculator.</li></ol><p class="track"><b>Track:</b> Penalty strokes per round, plus the most common cause.</p></div><table class="tracker"><caption>Tracker: write your score each day</caption><thead><tr><th scope="col">Drill</th><th scope="col">Day 1</th><th scope="col">Day 2</th><th scope="col">Day 3</th><th scope="col">Day 4</th><th scope="col">Day 5</th></tr></thead><tbody><tr><th scope="row">Hazard map</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">Range &quot;play a round&quot;</th><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">Penalty tracker</th><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></section>
     <section class="week"><h2>After week 4</h2><p>Run the <a href="/#calculator">handicap calculator</a> again with your newest rounds. If a different leak comes out on top, repeat that week. If the same leak is still on top, repeat its week again.</p></section>
@@ -84,5 +99,63 @@
   <p class="tiny">This plan contains no product links. #ad — As an Amazon Associate I earn from qualifying purchases. Practice at your own pace, and stop if anything hurts.</p>
 </div></footer>
 <script src="/assets/nav.js"></script>
+<script>
+(function () {
+  'use strict';
+  var form = document.getElementById('putting-plan-form');
+  var bracket = document.getElementById('plan-bracket');
+  var minutes = document.getElementById('plan-minutes');
+  var output = document.getElementById('putting-checklist');
+  var focuses = {
+    high: [
+      ['Speed control', 'Lag ladder: putt from 10, 20 and 30 feet; finish each ball within a putter length.'],
+      ['Short-putt confidence', 'Four-foot gate: make a set of 10 putts through a tee gate.'],
+      ['Start line', 'Gate-and-line: roll 10 putts through a gate from 3 feet, then 5 feet.'],
+      ['Pressure and review', 'Three-foot clock: make a full circle, then repeat your best lag distance.']
+    ],
+    mid: [
+      ['Lag distance', 'Ladder: roll three balls each from 20, 30 and 40 feet inside a putter length.'],
+      ['Start line', 'Four-foot gate: make 10 in a row, resetting your count after a miss.'],
+      ['Distance and finish', 'Random ladder: choose six different distances and finish every putt past the hole.'],
+      ['Pressure routine', 'Three-foot clock: complete two circles using your full pre-putt routine.']
+    ],
+    low: [
+      ['Speed windows', 'Ladder: roll from 20, 30 and 40 feet into a 3-foot circle around the hole.'],
+      ['Start-line precision', 'Gate-and-line: make 10 from 4 feet, then 10 from 6 feet.'],
+      ['Random practice', 'Alternate short and long putts; call the landing zone before each stroke.'],
+      ['Pressure test', 'Play 9 holes: vary distance and break, then record total putts and misses inside 5 feet.']
+    ]
+  };
+  var taskNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+  function storageKey() { return 'lgh-putting-plan-v1-' + bracket.value + '-' + minutes.value; }
+  function load() {
+    try { return JSON.parse(localStorage.getItem(storageKey()) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function save(state) {
+    try { localStorage.setItem(storageKey(), JSON.stringify(state)); } catch (e) { /* Browser storage may be unavailable. */ }
+  }
+  function render() {
+    var state = load();
+    var schedule = focuses[bracket.value];
+    var html = '<h3>' + minutes.value + ' minutes a day · 4 weeks · 5 practice days a week</h3>';
+    schedule.forEach(function (focus, week) {
+      html += '<section class="check-week"><h4>Week ' + (week + 1) + ': ' + focus[0] + '</h4><p>' + focus[1] + '</p><div class="check-days">';
+      taskNames.forEach(function (day, dayIndex) {
+        var key = week + '-' + dayIndex;
+        html += '<label class="practice-check"><input type="checkbox" data-task="' + key + '"' + (state[key] ? ' checked' : '') + '><span><strong>' + day + '</strong><small>' + focus[1] + ' (' + minutes.value + ' min)</small></span></label>';
+      });
+      html += '</div></section>';
+    });
+    output.innerHTML = html;
+  }
+  form.addEventListener('submit', function (event) { event.preventDefault(); render(); });
+  output.addEventListener('change', function (event) {
+    if (!event.target.matches('[data-task]')) return;
+    var state = load(); state[event.target.dataset.task] = event.target.checked; save(state);
+  });
+  document.getElementById('print-plan').addEventListener('click', function () { window.print(); });
+  render();
+})();
+</script>
 </body>
 </html>
