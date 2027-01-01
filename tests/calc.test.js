@@ -37,6 +37,15 @@ eq('2 rounds rejected', L.handicapIndex(A.slice(0, 2)).ok, false);
 eq('cap at 54.0', L.handicapIndex([R(160, 60, 155), R(160, 60, 155), R(160, 60, 155)]).index, 54);
 eq('rounding .05 up', L.round1(12.05), 12.1);
 
+// Course Handicap uses Index × Slope / 113 + (Course Rating − Par), rounded to strokes.
+eq('course handicap at neutral rating/par', L.courseHandicap(18, 113, 72, 72).strokes, 18);
+eq('course handicap applies slope and rating adjustment', L.courseHandicap(12.3, 130, 71.4, 72).strokes, 14);
+eq('course handicap rounds a half stroke up', L.courseHandicap(10, 113, 72.5, 72).strokes, 11);
+eq('course handicap supports plus index', L.courseHandicap(-2.4, 125, 71, 72).strokes, -4);
+eq('course handicap returns raw result', Math.round(L.courseHandicap(10, 120, 70.5, 72).unrounded * 100) / 100, 9.12);
+eq('course handicap rejects invalid slope', L.courseHandicap(10, 160, 72, 72).ok, false);
+eq('course handicap rejects missing values', L.courseHandicap(NaN, 113, 72, 72).ok, false);
+
 // Validation
 eq('slope 160 rejected', L.validateRound(R(85, 71, 160)).length > 0, true);
 eq('valid round accepted', L.validateRound(R(85, 71, 128)).length, 0);
