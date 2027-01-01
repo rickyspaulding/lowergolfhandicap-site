@@ -81,6 +81,19 @@ for (const file of pages) {
   if (/\$\d/.test(html)) fail(`${rel}: looks like a price`);
   if (/<form[^>]*\saction="https?:/i.test(html)) fail(`${rel}: form posts to a URL`);
 
+  for (const control of html.matchAll(/<(input|select|textarea)\b([^>]*)>/gi)) {
+    const tag = control[0];
+    const attrs = control[2];
+    if (/type="hidden"/i.test(attrs) || /aria-label="[^"]+"/i.test(attrs)) continue;
+    const id = /\sid="([^"]+)"/i.exec(attrs);
+    const hasFor = id && new RegExp('<label\\b[^>]*\\bfor="' + id[1] + '"', 'i').test(html);
+    const pos = control.index;
+    const openLabel = html.lastIndexOf('<label', pos);
+    const closeLabel = html.lastIndexOf('</label>', pos);
+    const wrapped = openLabel > closeLabel && html.indexOf('</label>', pos) !== -1;
+    if (!hasFor && !wrapped) fail(`${rel}: form control needs an accessible label: ${tag}`);
+  }
+
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   const seen = new Set();
   for (const id of ids) {
@@ -145,11 +158,18 @@ for (const file of pages) {
 
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const blog = fs.readFileSync(path.join(root, 'blog', 'index.html'), 'utf8');
-const checkbox = 'Tell me when virtual golf lessons are available';
-if (!home.includes(checkbox)) fail('home missing lessons checkbox');
+const checkbox = "I'm interested in virtual putting/golf lessons";
+if (!norm(home).includes(checkbox)) fail('home missing lessons checkbox');
 if (!home.includes('Find out what\'s costing you strokes, then fix it in 30 days.')) fail('home missing default signup copy');
 if (!home.includes('data-signup-title')) fail('home missing post-result signup hook');
 if ((home.match(/class="signup-form"/g) || []).length !== 1) fail('home should have one signup form');
+if (!home.includes('id="sample-rounds"') || !home.includes('id="clear-rounds"')) fail('home missing sample or clear round actions');
+if (!home.includes('id="course-form"') || !home.includes('Course Rating') || !home.includes('Break 90') || !home.includes('Break 80')) fail('home missing course handicap and target score calculator');
+if (!fs.readFileSync(path.join(root, 'assets', 'calc.js'), 'utf8').includes('function courseHandicap')) fail('calculator math missing Course Handicap calculation');
+const drill = fs.readFileSync(path.join(root, 'drill-plan.html'), 'utf8');
+for (const id of ['putting-plan-form', 'plan-bracket', 'plan-minutes', 'putting-checklist', 'print-plan']) {
+  if (!drill.includes(`id="${id}"`)) fail(`drill plan missing ${id}`);
+}
 
 for (const slug of articleSlugs) {
   const file = path.join(root, slug, 'index.html');

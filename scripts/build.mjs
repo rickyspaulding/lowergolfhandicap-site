@@ -27,7 +27,7 @@ const RELATED = {
   'how-long-should-you-practice-putting-each-day': ['how-to-stop-3-putting-lag-putting-drills', 'pre-round-putting-warmup-routine']
 };
 
-const MARK = '<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#14382b"/><path d="M12 31.2c2.4.9 4.8 1.4 8 1.4s5.6-.5 8-1.4" fill="none" stroke="#d7b56d" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="28.4" r="2.15" fill="#f4efe4"/><path d="M20 27.4V10.4" stroke="#f4efe4" stroke-width="1.7" stroke-linecap="round"/><path d="M20.7 10.7l8.4 3.5-8.4 3.3z" fill="#c4554a"/></svg>';
+const MARK = '<img class="mark" src="/assets/brand-mark.svg" alt="">';
 
 const PHOTOS = {
   'how-to-stop-3-putting-lag-putting-drills': {
@@ -288,7 +288,7 @@ function header(current) {
   const item = (href, label, key) => `<a href="${href}"${current === key ? ' aria-current="page"' : ''}>${label}</a>`;
   return `<header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="/" aria-label="Lower Golf Handicap home">${MARK}<span class="word"><span class="word-main">Lower Golf</span><span class="word-sub">Handicap</span></span></a>
+    <a class="brand" href="/" aria-label="Lower Golf Handicap home">${MARK}<span class="word"><span class="word-main">Lower Golf</span><span class="word-sub">Handicap</span><span class="brand-tagline">From 18.2 toward scratch.</span></span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle-bars"></span><span class="sr">Menu</span></button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       ${item('/#calculator', 'Calculator', 'calculator')}
@@ -299,11 +299,11 @@ function header(current) {
   </div>
 </header>`;
 }
-const MARK_LIGHT = '<svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#f4efe4"/><path d="M12 31.2c2.4.9 4.8 1.4 8 1.4s5.6-.5 8-1.4" fill="none" stroke="#d7b56d" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="28.4" r="2.15" fill="#14382b"/><path d="M20 27.4V10.4" stroke="#14382b" stroke-width="1.7" stroke-linecap="round"/><path d="M20.7 10.7l8.4 3.5-8.4 3.3z" fill="#c4554a"/></svg>';
+const MARK_LIGHT = '<img class="mark" src="/assets/brand-mark-light.svg" alt="">';
 function footer() {
   return `<footer class="site-foot">
   <div class="foot-grid">
-    <a class="brand" href="/" aria-label="Lower Golf Handicap home">${MARK_LIGHT}<span class="word"><span class="word-main">Lower Golf</span><span class="word-sub">Handicap</span></span></a>
+    <a class="brand" href="/" aria-label="Lower Golf Handicap home">${MARK_LIGHT}<span class="word"><span class="word-main">Lower Golf</span><span class="word-sub">Handicap</span><span class="brand-tagline">From 18.2 toward scratch.</span></span></a>
     <nav class="foot-links" aria-label="Footer">
       <a href="/#calculator">Handicap calculator</a>
       <a href="/blog/">Putting tips</a>
@@ -333,7 +333,7 @@ function signupBox() {
         <input id="email" name="email_address" type="email" autocomplete="email" placeholder="you@example.com" required>
         <button type="submit" class="btn light">Send me the plan</button>
       </div>
-      <label class="check"><input type="checkbox" data-lessons value="yes"> Tell me when virtual golf lessons are available</label>
+      <label class="check"><input type="checkbox" data-lessons value="yes"> I'm interested in virtual putting/golf lessons</label>
     </form>
     <p class="hint small">About two emails a month. Unsubscribe anytime.</p>
     <p class="email-msg" data-signup-msg role="status" hidden></p>
@@ -566,7 +566,7 @@ function privacyPage() {
 <h2>What does the handicap calculator store?</h2>
 <p>The calculator runs in your browser. The scores, course ratings, and slopes you type stay on your device. The site does not send them anywhere and does not store them.</p>
 <h2>What does the email form collect?</h2>
-<p>The signup form asks for an email address so you can get the free Lower Your Handicap in 30 Days putting plan and a short newsletter about twice a month. An optional checkbox reads "Tell me when virtual golf lessons are available." Leave it unchecked if you do not want that note.</p>
+<p>The signup form asks for an email address so you can get the free Lower Your Handicap in 30 Days putting plan and a short newsletter about twice a month. An optional checkbox reads "I'm interested in virtual putting/golf lessons." Leave it unchecked if you do not want that note.</p>
 <p>The form is not connected to an email service yet. Until it is, submitting the form does not send or store your email address or your checkbox choice.</p>
 <p>When the form is connected, the planned service is Kit (kit.com), on Kit's free plan. Kit would receive your email address and, if you check the box, the fact that you want to hear when virtual lessons are available. You can unsubscribe from those emails anytime. The site does not sell email addresses.</p>
 <h2>What about Amazon links?</h2>
