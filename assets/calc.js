@@ -17,6 +17,19 @@
     return round1((113 / slope) * (score - rating - (pcc || 0)));
   }
 
+  // WHS Course Handicap: Handicap Index × (Slope / 113) + (Course Rating − Par).
+  // Course Handicap is rounded to the nearest whole stroke.
+  function courseHandicap(index, slope, rating, par) {
+    if (![index, slope, rating, par].every(function (n) { return typeof n === 'number' && isFinite(n); })) {
+      return { ok: false, error: 'Enter a valid handicap index, slope, course rating, and par.' };
+    }
+    if (index < -10 || index > 54 || slope < 55 || slope > 155 || rating < 55 || rating > 80 || par < 50 || par > 90) {
+      return { ok: false, error: 'Check the values: index −10 to 54, slope 55–155, rating 55–80, and par 50–90.' };
+    }
+    var raw = index * (slope / 113) + (rating - par);
+    return { ok: true, strokes: Math.round(raw), unrounded: raw };
+  }
+
   // WHS Rule 5.2a: how many lowest differentials to use, and the adjustment, by number of rounds.
   var TABLE = {
     3: [1, -2.0], 4: [1, -1.0], 5: [1, 0], 6: [2, -1.0], 7: [2, 0], 8: [2, 0],
@@ -123,6 +136,6 @@
     return { ok: true, handicap: hi, leak: leak, drill: plan.drill, aids: plan.aids };
   }
 
-  return { round1: round1, differential: differential, handicapIndex: handicapIndex, benchmarks: benchmarks,
+  return { round1: round1, differential: differential, handicapIndex: handicapIndex, courseHandicap: courseHandicap, benchmarks: benchmarks,
            biggestLeak: biggestLeak, analyze: analyze, validateRound: validateRound, PLANS: PLANS, TAG: TAG };
 });

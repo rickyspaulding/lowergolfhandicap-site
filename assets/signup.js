@@ -47,8 +47,23 @@
     if (c.lessonsFieldValue) box.value = c.lessonsFieldValue;
   });
 
-  if (kitReady(cfg())) {
-    document.querySelectorAll('.signup-note').forEach(function (note) { note.hidden = true; });
+  document.querySelectorAll('.signup-note').forEach(function (note) { note.hidden = true; });
+
+  // Until Kit is connected, offer the on-site drill plan in place of the email form.
+  // Adding kitFormAction in config.js brings the form back with no other change.
+  if (!kitReady(cfg())) {
+    document.querySelectorAll('.signup-form').forEach(function (form) {
+      var root = form.closest('.email') || form.parentElement;
+      var body = root.querySelector('[data-signup-body]') || form.previousElementSibling;
+      if (body && body.tagName === 'P') body.textContent = 'Read the free 4-week putting plan right here: short drills, about 15 minutes a day, with a checklist to track your progress.';
+      var link = document.createElement('a');
+      link.className = 'btn light';
+      link.href = planHref(cfg());
+      link.textContent = 'Open the free drill plan';
+      form.parentElement.insertBefore(link, form);
+      form.hidden = true;
+      root.querySelectorAll('p.hint.small').forEach(function (p) { p.hidden = true; });
+    });
   }
 
   document.querySelectorAll('.signup-form').forEach(function (form) {
@@ -78,6 +93,7 @@
     var btn = document.querySelector('[data-signup-button]');
     var fine = document.querySelector('[data-signup-fine]');
     if (title) title.textContent = 'Your result says ' + words[0] + ' ' + words[1] + ' costing you strokes?';
+    if (!kitReady(cfg())) return;
     if (body) body.innerHTML = 'Get the free <strong>Lower Your Handicap in 30 Days</strong> putting plan: 15 minutes a day, drills you can do at home, and a tracker to see your progress.';
     if (btn) btn.textContent = 'Send me the plan';
     if (fine) fine.textContent = 'Free, and you can unsubscribe anytime. You\'ll also get my short newsletter about twice a month with drills and gear picks.';

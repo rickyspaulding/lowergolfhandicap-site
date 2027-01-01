@@ -4,6 +4,18 @@
   var body = document.getElementById('rounds');
   var errEl = document.getElementById('form-error');
   var lastIndex = null;
+  var STORAGE_KEY = 'lgh-rounds-v1';
+  var SAMPLE = [{ score: 92, rating: 71.2, slope: 129 }, { score: 88, rating: 70.4, slope: 125 },
+    { score: 90, rating: 71.2, slope: 129 }, { score: 86, rating: 69.8, slope: 122 }, { score: 89, rating: 70.4, slope: 125 }];
+
+  function saveRounds() {
+    var rows = Array.prototype.map.call(body.children, function (tr) {
+      var out = {};
+      ['score', 'rating', 'slope'].forEach(function (key) { out[key] = tr.querySelector('[data-k="' + key + '"]').value; });
+      return out;
+    });
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(rows)); } catch (e) { /* Storage can be disabled or full. */ }
+  }
 
   function addRow(v) {
     if (body.children.length >= MAX) return;
@@ -11,10 +23,13 @@
     var tr = document.createElement('tr');
     tr.innerHTML =
       '<td class="n"></td>' +
-      '<td><label class="field"><span>Score</span><input type="number" inputmode="numeric" data-k="score" aria-label="Score" placeholder="88" min="50" max="160" value="' + (v.score || '') + '"></label></td>' +
-      '<td><label class="field"><span>Rating</span><input type="number" inputmode="decimal" step="0.1" data-k="rating" aria-label="Course rating" placeholder="72" min="55" max="80" value="' + (v.rating || '') + '"></label></td>' +
-      '<td><label class="field"><span>Slope</span><input type="number" inputmode="numeric" data-k="slope" aria-label="Slope" placeholder="113" min="55" max="155" value="' + (v.slope || '') + '"></label></td>' +
+      '<td><label class="field"><span>Score</span><input type="number" inputmode="numeric" data-k="score" aria-label="Score" placeholder="88" min="50" max="160"></label></td>' +
+      '<td><label class="field"><span>Rating</span><input type="number" inputmode="decimal" step="0.1" data-k="rating" aria-label="Course rating" placeholder="72" min="55" max="80"></label></td>' +
+      '<td><label class="field"><span>Slope</span><input type="number" inputmode="numeric" data-k="slope" aria-label="Slope" placeholder="113" min="55" max="155"></label></td>' +
       '<td class="x"></td>';
+    ['score', 'rating', 'slope'].forEach(function (key) {
+      if (v[key] !== undefined && v[key] !== null) tr.querySelector('[data-k="' + key + '"]').value = String(v[key]);
+    });
     body.appendChild(tr);
     refresh();
   }
@@ -27,11 +42,12 @@
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'remove'; b.textContent = '×';
         b.setAttribute('aria-label', 'Remove round ' + (i + 1));
-        b.addEventListener('click', function () { tr.remove(); refresh(); });
+        b.addEventListener('click', function () { tr.remove(); refresh(); saveRounds(); });
         x.appendChild(b);
       }
     });
     document.getElementById('add-round').hidden = body.children.length >= MAX;
+    saveRounds();
   }
   function read() {
     var rounds = [], errs = [], usedDefault = false;
@@ -57,6 +73,7 @@
     var hi = LGH.handicapIndex(d.rounds);
     if (!hi.ok) { errEl.textContent = hi.error; errEl.hidden = false; return; }
     lastIndex = hi.index;
+    document.getElementById('course-index').value = hi.index;
     document.getElementById('r-index').textContent = hi.index < 0 ? '+' + fmt(-hi.index) : fmt(hi.index);
     var best = hi.used.map(fmt).join(', ');
     document.getElementById('r-how').textContent = 'Based on ' + hi.rounds + ' rounds, using ' +
@@ -69,6 +86,33 @@
     res.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   document.getElementById('add-round').addEventListener('click', function () { addRow(); });
+  body.addEventListener('input', saveRounds);
+  document.getElementById('sample-rounds').addEventListener('click', function () {
+    body.innerHTML = '';
+    SAMPLE.forEach(addRow);
+    document.getElementById('rounds-status').textContent = 'Sample rounds loaded. Replace them with your own scores when ready.';
+  });
+  document.getElementById('clear-rounds').addEventListener('click', function () {
+    body.innerHTML = '';
+    for (var i = 0; i < MIN; i++) addRow();
+    document.getElementById('rounds-status').textContent = 'Rounds cleared. Your saved scores were removed from this browser.';
+    document.getElementById('form-error').hidden = true;
+    document.getElementById('result').hidden = true;
+    document.getElementById('leak').hidden = true;
+  });
+
+  document.getElementById('course-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var error = document.getElementById('course-error');
+    var result = document.getElementById('course-result');
+    var value = function (id) { return parseFloat(document.getElementById(id).value); };
+    var calc = LGH.courseHandicap(value('course-index'), value('course-slope'), value('course-rating'), value('course-par'));
+    if (!calc.ok) { error.textContent = calc.error; error.hidden = false; result.hidden = true; return; }
+    error.hidden = true;
+    document.getElementById('course-strokes').textContent = calc.strokes;
+    document.getElementById('course-math').textContent = 'Unrounded result: ' + fmt(calc.unrounded) + ' strokes.';
+    result.hidden = false;
+  });
 
   var GUIDES = {
     putting: ['/how-to-stop-3-putting-lag-putting-drills/', 'how to stop 3-putting with lag putting drills'],
@@ -94,13 +138,16 @@
     b.addEventListener('click', function () { showPlan(b.dataset.leak); });
   });
 
-  for (var i = 0; i < MIN; i++) addRow();
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (e) { saved = null; }
+  if (Array.isArray(saved) && saved.length) saved.slice(0, MAX).forEach(addRow);
+  else for (var i = 0; i < MIN; i++) addRow();
 
   // Preview helper for review screenshots: ?demo=1 fills sample rounds, calculates, and picks "putting".
   if (location.search.indexOf('demo=1') !== -1) {
     body.innerHTML = '';
-    [{ score: 92, rating: 71.2, slope: 129 }, { score: 88, rating: 70.4, slope: 125 }, { score: 90, rating: 71.2, slope: 129 },
-     { score: 86, rating: 69.8, slope: 122 }, { score: 89, rating: 70.4, slope: 125 }].forEach(addRow);
+    body.innerHTML = '';
+    SAMPLE.forEach(addRow);
     document.getElementById('calc-form').dispatchEvent(new Event('submit', { cancelable: true }));
     showPlan('putting');
   }
