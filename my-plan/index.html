@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your 30-Day Golf Plan | Lower Golf Handicap</title>
+<meta name="description" content="Your 30-day golf practice plan, built from your quiz answers.">
+<link rel="canonical" href="https://lowergolfhandicap.com/my-plan/">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#14382b">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=20270101c">
+<script>document.documentElement.classList.add("js")</script>
+<style>
+.qz{width:min(640px,calc(100% - 32px));margin:24px auto 48px}
+.qz h1{font-size:clamp(1.9rem,6vw,2.6rem);margin:0 0 10px}
+.qz h2{font-size:clamp(1.5rem,5vw,2rem);margin:0 0 16px}
+.qz-bar{height:6px;background:var(--fairway);margin:0 0 8px}.qz-bar i{display:block;height:100%;background:var(--green);transition:width .2s}
+.qz-step{font-size:.92rem;color:var(--muted);margin:0 0 20px}
+.qz-opts{display:grid;gap:10px;margin-top:20px}.qz-opts .choice{text-align:left;padding:14px 16px;min-height:56px}
+.qz-scores{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+.qz-scores input,.qz-mail{width:100%;min-height:52px;padding:10px 12px;border:1px solid #b9b3a5;border-radius:2px;background:#fff;font-size:1.1rem}
+.qz-scores label{font-size:.9rem;font-weight:600;color:var(--muted)}
+.qz-link{background:none;border:0;padding:12px 0;min-height:44px;font-weight:600;color:var(--green);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.qz-num{display:flex;gap:28px;margin:0 0 18px}.qz-num b{display:block;font:560 3rem/1 Fraunces,Georgia,serif;color:var(--green)}.qz-num span{font-size:.92rem;color:var(--muted)}
+.qz-areas{list-style:none;padding:0;margin:0 0 20px}.qz-areas li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.qz-areas .first{font-weight:700;color:var(--green)}
+.qz-box{background:var(--paper);border:1px solid var(--line);padding:20px;margin:18px 0}
+.qz-box h3{margin:0 0 8px}.qz-box ol{margin:0 0 10px;padding-left:1.3em}
+.qz-offer{background:var(--green);color:var(--cream);padding:22px 20px;margin:18px 0}.qz-offer h2{color:var(--cream);margin:0 0 10px}.qz-offer p{margin:0 0 14px}
+.qz-offer ul{margin:0 0 16px;padding-left:1.2em}.qz-offer .btn{width:100%;margin-top:10px}.qz-mail{color:var(--ink)}.qz-offer .small{font-size:.9rem;margin:12px 0 0;color:rgba(247,243,234,.88)}
+.qz-log{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 0}.qz-log label{font-size:.82rem;color:var(--muted)}.qz-log input{width:100%;min-height:46px;padding:6px 8px;border:1px solid #b9b3a5;border-radius:2px;background:#fff}
+.qz-goal{font-weight:600;margin:0 0 4px}.qz-job{border-top:1px solid var(--line);padding-top:12px;margin:14px 0 0}
+@media print{.topbar,.site-footer,.no-print{display:none!important}.qz{width:auto;margin:0}.qz-box{break-inside:avoid}body{background:#fff;font-size:10pt}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/" aria-label="Lower Golf Handicap home">
+      <img class="mark" src="/assets/brand-mark.svg" alt="">
+      <span class="word"><span class="word-main">Lower Golf</span><span class="word-sub">Handicap</span><span class="brand-tagline">From 18.2 toward scratch.</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle-bars"></span><span class="sr">Menu</span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main"><a href="/#calculator">Calculator</a><a href="/blog/">Putting tips</a><a href="/drill-plan.html">Drill plan</a><a href="/#about">About</a></nav>
+  </div>
+</header>
+<main id="content" class="qz">
+<div id="plan"><h1>Your 30-day plan</h1></div>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <p><strong>Lower Golf Handicap</strong> · <a href="/">Home</a> · <a href="/#calculator">Handicap calculator</a> · <a href="/privacy/">Privacy</a></p>
+  <p class="tiny">Practice at your own pace, and stop if anything hurts.</p>
+</div></footer>
+<script src="/assets/nav.js"></script>
+<script src="/assets/config.js?v=20270101c"></script>
+<script src="/assets/calc.js?v=20270101c"></script>
+<script src="/assets/quiz.js?v=20270101c"></script>
+<script>
+(function () {
+  'use strict';
+  var Q = LGHQuiz, el = document.getElementById('plan'), a = null, LOG = 'lgh-quiz-log-v1', log = {};
+  try { a = JSON.parse(localStorage.getItem(Q.KEY) || 'null'); log = JSON.parse(localStorage.getItem(LOG) || '{}') || {}; } catch (e) { a = null; }
+  var p = null; try { p = a && Q.buildPlan(a); } catch (e) { p = null; }
+  if (!p || !p.ok) { el.innerHTML = '<h1>Your plan starts with the quiz</h1><p>I can\'t find your answers on this device. It takes about a minute to make your plan.</p><a class="btn" href="/quiz/">Take the quiz</a>'; return; }
+  var d = p.result, F = Q.AREAS[d.focus];
+  el.innerHTML = '<h1>Your 30-day plan: ' + F.noun + '</h1><p>You\'re at about ' + d.index.toFixed(1) + '. Your first goal is ' + d.goal.toFixed(1) + '. Practice ' + p.minutes + ' minutes, 4 days a week, and write down every score.</p>' +
+    '<p class="no-print"><button type="button" class="btn" id="print">Print my plan</button></p>' +
+    '<section class="qz-box"><p class="section-kicker">Your game plan</p><h2>Play to your strengths</h2><p>' + (p.strategy.clubs ? 'While you practice, stay out of spots that call for your ' + p.strategy.clubs + '.' : 'You trust every club, so build your round around your best one.') + '</p><ol>' + p.strategy.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol><p class="hint">When I got back into golf, I wasn\'t good with my 4, 5 and 6 irons. I worked on my weak spot, played to my strengths, and stayed out of spots where I\'d need those clubs.</p><p class="hint small">Ricky, Lower Golf Handicap</p></section>' +
+    p.weeks.map(function (w, wi) {
+      return '<section class="qz-box"><p class="section-kicker">Week ' + (wi + 1) + '</p><h2>' + w.title + '</h2><p>' + w.text + '</p>' + w.drills.map(function (id) {
+        var x = Q.DRILLS[id];
+        return '<div class="qz-job"><h3>' + x.name + ' (' + x.min + ' min)</h3><ol>' + x.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol><p class="qz-goal">30-day goal: ' + x.goal[d.level] + '</p><p class="hint small">Write down: ' + x.track + '</p><div class="qz-log">' + [1, 2, 3, 4].map(function (n) { var k = (wi + 1) + '-' + id + '-' + n; return '<label>Day ' + n + '<input type="text" data-k="' + k + '"></label>'; }).join('') + '</div></div>';
+      }).join('') + (w.course ? '<div class="qz-job"><h3>On the course</h3><p>' + w.course + '</p></div>' : '') + '</section>';
+    }).join('') +
+    '<section class="qz-box"><h2>After 30 days</h2><p>Take the quiz again with your newest scores. If your weak spot changed, you\'ll get a new plan.</p><a class="btn no-print" href="/quiz/">Retake the quiz</a></section><p class="hint small">Your answers and practice scores are saved in this browser only, so open this page on the same device.</p>';
+  el.querySelectorAll('[data-k]').forEach(function (i) { i.value = log[i.dataset.k] || ''; i.addEventListener('input', function () { log[i.dataset.k] = i.value; try { localStorage.setItem(LOG, JSON.stringify(log)); } catch (e) { /* storage may be off */ } }); });
+  document.getElementById('print').addEventListener('click', function () { window.print(); });
+})();
+</script>
+</body>
+</html>
