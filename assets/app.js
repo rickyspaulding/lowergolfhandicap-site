@@ -4,6 +4,18 @@
   var body = document.getElementById('rounds');
   var errEl = document.getElementById('form-error');
   var lastIndex = null;
+  var table = document.getElementById('rounds-table');
+  var toggle = document.getElementById('toggle-detail');
+  var detailed = false;
+
+  // Simple view asks for scores only. Rating and slope are optional and count only while they are showing.
+  function setDetailed(on) {
+    detailed = on;
+    table.classList.toggle('simple', !on);
+    toggle.setAttribute('aria-expanded', on ? 'true' : 'false');
+    toggle.textContent = on ? 'Use scores only' : 'Know your course rating and slope? Add them for a better number';
+    document.getElementById('detail-hint').hidden = !on;
+  }
   var STORAGE_KEY = 'lgh-rounds-v1';
   var SAMPLE = [{ score: 92, rating: 71.2, slope: 129 }, { score: 88, rating: 70.4, slope: 125 },
     { score: 90, rating: 71.2, slope: 129 }, { score: 86, rating: 69.8, slope: 122 }, { score: 89, rating: 70.4, slope: 125 }];
@@ -54,6 +66,7 @@
     Array.prototype.forEach.call(body.children, function (tr, i) {
       var get = function (k) { var s = tr.querySelector('[data-k="' + k + '"]').value.trim(); return s === '' ? null : parseFloat(s); };
       var r = { score: get('score'), rating: get('rating'), slope: get('slope') };
+      if (!detailed) { r.rating = null; r.slope = null; }
       if (r.score === null && r.rating === null && r.slope === null) return;
       if (r.score === null) { errs.push('Round ' + (i + 1) + ': add your score.'); return; }
       if (r.rating === null) { r.rating = DEF_RATING; usedDefault = true; }
@@ -76,7 +89,8 @@
     document.getElementById('course-index').value = hi.index;
     document.getElementById('r-index').textContent = hi.index < 0 ? '+' + fmt(-hi.index) : fmt(hi.index);
     var best = hi.used.map(fmt).join(', ');
-    document.getElementById('r-how').textContent = 'Based on ' + hi.rounds + ' rounds, using ' +
+    document.getElementById('r-how').textContent = !detailed ? 'Based on your ' + (hi.count > 1 ? 'best ' + hi.count : 'best score') + ' out of ' + hi.rounds + (hi.count > 1 ? ' scores' : '') +
+      (hi.adjustment ? ', lowered a little because there are only a few rounds' : '') + '.' : 'Based on ' + hi.rounds + ' rounds, using ' +
       (hi.count > 1 ? 'the average of your best ' + hi.count + ' (' + best + ')' : 'your best round (' + best + ')') +
       (hi.adjustment ? ' minus ' + Math.abs(hi.adjustment).toFixed(1) + ' because there are only a few rounds' : '') + '.';
     document.getElementById('r-default').hidden = !d.usedDefault;
@@ -86,7 +100,8 @@
     res.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   document.getElementById('add-round').addEventListener('click', function () { addRow(); });
-  body.addEventListener('input', saveRounds);
+  toggle.addEventListener('click', function () { setDetailed(!detailed); });
+  body.addEventListener('input', function () { errEl.hidden = true; saveRounds(); });
   document.getElementById('sample-rounds').addEventListener('click', function () {
     body.innerHTML = '';
     SAMPLE.forEach(addRow);
@@ -142,6 +157,7 @@
   try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (e) { saved = null; }
   if (Array.isArray(saved) && saved.length) saved.slice(0, MAX).forEach(addRow);
   else for (var i = 0; i < MIN; i++) addRow();
+  if (Array.isArray(saved) && saved.some(function (r) { return r && (r.rating || r.slope); })) setDetailed(true);
 
   // Preview helper for review screenshots: ?demo=1 fills sample rounds, calculates, and picks "putting".
   if (location.search.indexOf('demo=1') !== -1) {

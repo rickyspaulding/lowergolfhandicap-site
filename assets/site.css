@@ -900,3 +900,17 @@ table.data th, table.tracker thead th { background: var(--fairway); color: var(-
 .result-signup .hint.small { margin: 12px 0 0; }
 .plan-hero .lede a { color: #f0ddb4; }
 .interactive-plan.wrap.card { margin-left: auto; margin-right: auto; width: auto; max-width: min(100% - 32px, 1120px); }
+
+/* Score-only calculator view */
+.rounds.simple th:nth-child(3), .rounds.simple th:nth-child(4),
+.rounds.simple tbody td:nth-child(3), .rounds.simple tbody td:nth-child(4) { display: none; }
+.detail-toggle { margin: 0 0 12px; }
+.link-button { background: none; border: 0; padding: 10px 0; min-height: 44px; text-align: left; font: inherit; font-weight: 600; color: var(--green); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.link-button:focus-visible, .course-details summary:focus-visible { outline: 3px solid var(--green-2); outline-offset: 2px; }
+.course-details { margin: 0 0 18px; }
+.course-details summary { padding: 12px 0; font-weight: 600; color: var(--green); cursor: pointer; }
+@media (max-width: 800px) {
+  .rounds.simple tr { grid-template-columns: 1.6em 1fr auto; align-items: center; padding: 6px 0; border-top: 0; }
+  .rounds.simple td:nth-child(2) { grid-column: auto; }
+  .rounds.simple td:nth-child(2) .field span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}

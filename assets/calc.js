@@ -47,7 +47,7 @@
 
   function handicapIndex(rounds) {
     var n = rounds.length;
-    if (n < 3) return { ok: false, error: 'Enter at least 3 rounds. WHS needs 3 scores to estimate an index.' };
+    if (n < 3) return { ok: false, error: 'Enter at least 3 scores so we can estimate your handicap.' };
     var diffs = rounds.map(function (r) { return differential(r.score, r.rating, r.slope); });
     var use = rounds.length > 20 ? 20 : n;
     var recent = diffs.slice(-use); // most recent 20
