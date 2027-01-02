@@ -21,5 +21,7 @@ window.LGH_CONFIG = {
   planUrl: "/drill-plan.html",
   // Kit form "Golf quiz" (10432518). It has no confirmation email and sends people to /my-plan/.
   quizFormAction: "https://app.kit.com/forms/10432518/subscriptions",
-  weakSpotFieldName: "fields[biggest_golf_struggle]"
+  weakSpotFieldName: "fields[biggest_golf_struggle]",
+  // Kit custom field "Signup Source". Shows which link or page a signup came from.
+  sourceFieldName: "fields[signup_source]"
 };
