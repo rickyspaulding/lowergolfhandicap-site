@@ -10,6 +10,8 @@ import { fileURLToPath } from 'url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://lowergolfhandicap.com';
 const DATE = '2026-12-16';
+// Update when the home page, blog index or drill plan changes.
+const SITE_UPDATED = '2027-01-01';
 
 const HOWTO = new Set([
   'how-to-stop-3-putting-lag-putting-drills',
@@ -19,17 +21,22 @@ const HOWTO = new Set([
 ]);
 
 const RELATED = {
-  'how-to-stop-3-putting-lag-putting-drills': ['putting-stroke-tips-smooth-repeatable', 'how-many-putts-per-round-15-handicap'],
+  'how-to-lower-golf-handicap': ['how-is-a-golf-handicap-calculated', 'how-to-stop-3-putting-lag-putting-drills', 'how-long-should-you-practice-putting-each-day'],
+  'how-to-stop-3-putting-lag-putting-drills': ['how-to-lower-golf-handicap', 'putting-stroke-tips-smooth-repeatable', 'how-many-putts-per-round-15-handicap'],
   'putting-stroke-tips-smooth-repeatable': ['how-to-stop-3-putting-lag-putting-drills', 'pre-round-putting-warmup-routine'],
   'pre-round-putting-warmup-routine': ['how-to-stop-3-putting-lag-putting-drills', 'how-long-should-you-practice-putting-each-day'],
-  'how-many-putts-per-round-15-handicap': ['how-to-stop-3-putting-lag-putting-drills', 'how-is-a-golf-handicap-calculated'],
-  'how-is-a-golf-handicap-calculated': ['how-many-putts-per-round-15-handicap', 'how-to-stop-3-putting-lag-putting-drills'],
+  'how-many-putts-per-round-15-handicap': ['how-to-lower-golf-handicap', 'how-to-stop-3-putting-lag-putting-drills', 'how-is-a-golf-handicap-calculated'],
+  'how-is-a-golf-handicap-calculated': ['how-to-lower-golf-handicap', 'how-many-putts-per-round-15-handicap', 'how-to-stop-3-putting-lag-putting-drills'],
   'how-long-should-you-practice-putting-each-day': ['how-to-stop-3-putting-lag-putting-drills', 'pre-round-putting-warmup-routine']
 };
 
 const MARK = '<img class="mark" src="/assets/brand-mark.svg" alt="">';
 
 const PHOTOS = {
+  'how-to-lower-golf-handicap': {
+    src: '/assets/photos/fairway-morning.webp', w: 1400, h: 900,
+    alt: 'Morning light across a wide fairway, with trees casting long shadows.'
+  },
   'how-to-stop-3-putting-lag-putting-drills': {
     src: '/assets/photos/flag-green.webp', w: 1400, h: 900,
     alt: 'A yellow flagstick on a closely mown putting green.'
@@ -617,7 +624,7 @@ function writeRobots() {
 }
 
 function writeSitemap(locs) {
-  const urls = locs.map((loc) => `  <url><loc>${loc.replace(/&/g, '&amp;')}</loc><lastmod>${DATE}</lastmod></url>`).join('\n');
+  const urls = locs.map(([loc, date]) => `  <url><loc>${loc.replace(/&/g, '&amp;')}</loc><lastmod>${date}</lastmod></url>`).join('\n');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
   fs.writeFileSync(path.join(root, 'sitemap.xml'), xml);
 }
@@ -629,6 +636,9 @@ function writeLlms() {
 ## Tools
 - [Free Golf Handicap Calculator](${ORIGIN}/#calculator): estimates a Handicap Index from recent rounds using the World Handicap System method.
 - [4-week drill plan](${ORIGIN}/drill-plan.html): printable drills for putting, approach shots, driving, and penalties.
+
+## Start here
+- [How to Lower Your Golf Handicap: 6 Steps](${ORIGIN}/how-to-lower-golf-handicap/)
 
 ## Putting guides
 - [How to Stop 3-Putting: 3 Lag Putting Drills](${ORIGIN}/how-to-stop-3-putting-lag-putting-drills/)
@@ -670,10 +680,10 @@ fs.writeFileSync(path.join(root, 'privacy', 'index.html'), privacyPage());
 writeRobots();
 writeLlms();
 writeSitemap([
-  `${ORIGIN}/`,
-  `${ORIGIN}/blog/`,
-  `${ORIGIN}/drill-plan.html`,
-  `${ORIGIN}/privacy/`,
-  ...articles.map((a) => `${ORIGIN}/${a.fm.slug}/`)
+  [`${ORIGIN}/`, SITE_UPDATED],
+  [`${ORIGIN}/blog/`, SITE_UPDATED],
+  [`${ORIGIN}/drill-plan.html`, SITE_UPDATED],
+  [`${ORIGIN}/privacy/`, PRIVACY_DATE],
+  ...articles.map((a) => [`${ORIGIN}/${a.fm.slug}/`, a.fm.updated || DATE])
 ]);
 console.log('built', articles.length, 'articles');

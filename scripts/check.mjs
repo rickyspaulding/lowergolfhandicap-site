@@ -64,6 +64,7 @@ const howtoSlugs = new Set([
   'how-long-should-you-practice-putting-each-day'
 ]);
 const articleSlugs = [
+  'how-to-lower-golf-handicap',
   'how-to-stop-3-putting-lag-putting-drills',
   'putting-stroke-tips-smooth-repeatable',
   'pre-round-putting-warmup-routine',
