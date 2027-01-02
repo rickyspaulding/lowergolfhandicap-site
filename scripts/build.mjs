@@ -342,7 +342,7 @@ function signupBox() {
       </div>
       <label class="check"><input type="checkbox" data-lessons value="yes"> I'm interested in virtual putting/golf lessons</label>
     </form>
-    <p class="hint small">Free. You'll also get my short newsletter about twice a month. Unsubscribe anytime.</p>
+    <p class="hint small">Free. You'll also get my short newsletter about twice a month, with tips and the occasional offer. Unsubscribe anytime.</p>
     <p class="email-msg" data-signup-msg role="status" hidden></p>
   </div>
 </section>`;
@@ -574,7 +574,7 @@ function privacyPage() {
 <h2>What does the handicap calculator store?</h2>
 <p>The calculator runs in your browser. The scores, course ratings, and slopes you type stay on your device. The site does not send them anywhere and does not store them.</p>
 <h2>What does the email form collect?</h2>
-<p>The signup form asks for an email address so you can get the free Lower Your Handicap in 30 Days putting plan and a short newsletter about twice a month. An optional checkbox reads "I'm interested in virtual putting/golf lessons." Leave it unchecked if you do not want that note.</p>
+<p>The signup form asks for an email address so you can get the free Lower Your Handicap in 30 Days putting plan and a short newsletter about twice a month. The newsletter has golf tips and sometimes offers for free or paid products. An optional checkbox reads "I'm interested in virtual putting/golf lessons." Leave it unchecked if you do not want that note.</p>
 <p>Signups go to Kit (kit.com), the email service that stores the list and sends the emails. Kit receives your email address and, if you check the box, the fact that you want to hear when virtual lessons are available. Kit may also record basic details of the signup, such as the time and your IP address. The scores you enter in the calculator are not sent with it. Signing up adds you to the newsletter list right away. Every newsletter has an unsubscribe link, and you can use it anytime. The site does not sell email addresses.</p>
 <h2>What about Amazon links?</h2>
 <p>Some pages link to Amazon, including Ricky's Amazon Storefront and product pages. Those are affiliate links. #ad — As an Amazon Associate I earn from qualifying purchases. Pages that include those links show that disclosure next to the links and in the footer.</p>
