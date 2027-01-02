@@ -898,3 +898,5 @@ table.data th, table.tracker thead th { background: var(--fairway); color: var(-
 .result-signup { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); text-align: left; }
 .result-signup h3 { margin: 0 0 4px; }
 .result-signup .hint.small { margin: 12px 0 0; }
+.plan-hero .lede a { color: #f0ddb4; }
+.interactive-plan.wrap.card { margin-left: auto; margin-right: auto; width: auto; max-width: min(100% - 32px, 1120px); }

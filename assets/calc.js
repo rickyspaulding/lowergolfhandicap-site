@@ -121,7 +121,7 @@
              aid('B07HXTFD8D', 'Orange Whip Full-Size Swing Trainer', 'Smoother tempo means fewer big misses.')]
     },
     none: {
-      drill: 'Track 4 stats on your next 3 rounds: putts, fairways, greens in regulation and penalty strokes. Then run this again to find your biggest leak. Until then, use the 4-ft gate drill: make 10 in a row from 4 ft before every round.',
+      drill: 'Track 4 stats on your next 3 rounds: putts, fairways, greens in regulation and penalty strokes. The one that looks worst is where to practice first. Until then, use the 4-ft gate drill: make 10 in a row from 4 ft before every round.',
       aids: [aid('B09YYX7C6R', 'SuperStroke Alignment Sticks (2)', 'The cheapest aid with the biggest payoff.'),
              aid('B0BL1SSV8X', 'PuttOUT Premium Pressure Putt Trainer', 'Speed control for fewer 3-putts.'),
              aid('B000EZYLRY', "Dr. Gary Wiren's Impact Bag", 'Better contact, at home.')]
