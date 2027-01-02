@@ -573,6 +573,8 @@ function privacyPage() {
 <p>This page explains what Lower Golf Handicap does with information on lowergolfhandicap.com. The site is run by Ricky Spaulding.</p>
 <h2>What does the handicap calculator store?</h2>
 <p>The calculator runs in your browser. The scores, course ratings, and slopes you type stay on your device. The site does not send them anywhere and does not store them.</p>
+<h2>What does the quiz store?</h2>
+<p>The quiz runs in your browser. Your answers and practice scores are saved on your device so your plan can open. If you sign up to get the full plan, your email address and your weak spot, such as putting, are sent to Kit so Ricky can send tips and offers that fit. Your scores and other answers are not sent.</p>
 <h2>What does the email form collect?</h2>
 <p>The signup form asks for an email address so you can get the free Lower Your Handicap in 30 Days putting plan and a short newsletter about twice a month. The newsletter has golf tips and sometimes offers for free or paid products. An optional checkbox reads "I'm interested in virtual putting/golf lessons." Leave it unchecked if you do not want that note.</p>
 <p>Signups go to Kit (kit.com), the email service that stores the list and sends the emails. Kit receives your email address and, if you check the box, the fact that you want to hear when virtual lessons are available. Kit may also record basic details of the signup, such as the time and your IP address. The scores you enter in the calculator are not sent with it. Signing up adds you to the newsletter list right away. Every newsletter has an unsubscribe link, and you can use it anytime. The site does not sell email addresses.</p>
@@ -635,6 +637,7 @@ function writeLlms() {
 
 ## Tools
 - [Free Golf Handicap Calculator](${ORIGIN}/#calculator): estimates a Handicap Index from recent rounds using the World Handicap System method.
+- [Golf practice quiz](${ORIGIN}/quiz/): 9 questions that estimate your handicap, find your weak spot, and build a 30-day practice plan.
 - [4-week drill plan](${ORIGIN}/drill-plan.html): printable drills for putting, approach shots, driving, and penalties.
 
 ## Start here
@@ -682,6 +685,7 @@ writeLlms();
 writeSitemap([
   [`${ORIGIN}/`, SITE_UPDATED],
   [`${ORIGIN}/blog/`, SITE_UPDATED],
+  [`${ORIGIN}/quiz/`, SITE_UPDATED],
   [`${ORIGIN}/drill-plan.html`, SITE_UPDATED],
   [`${ORIGIN}/privacy/`, PRIVACY_DATE],
   ...articles.map((a) => [`${ORIGIN}/${a.fm.slug}/`, a.fm.updated || DATE])

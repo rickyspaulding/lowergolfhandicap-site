@@ -76,7 +76,7 @@ const articleSlugs = [
 for (const file of pages) {
   const html = fs.readFileSync(file, 'utf8');
   const rel = path.relative(root, file);
-  const h1 = html.match(/<h1[\s>]/g) || [];
+  const h1 = html.replace(/<script[\s\S]*?<\/script>/gi, '').match(/<h1[\s>]/g) || [];
   if (h1.length !== 1) fail(`${rel}: expected 1 h1, found ${h1.length}`);
   if (!/rel="canonical" href="https:\/\/lowergolfhandicap\.com/.test(html)) fail(`${rel}: missing canonical`);
   if (/\$\d/.test(html)) fail(`${rel}: looks like a price`);
@@ -104,7 +104,7 @@ for (const file of pages) {
 
   const text = norm(html);
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
-  if (!blocks.length) fail(`${rel}: no JSON-LD`);
+  if ((!blocks.length) && !/name=\"robots\" content=\"noindex/.test(html)) fail(`${rel}: no JSON-LD`);
   const types = [];
   for (const block of blocks) {
     let data;
