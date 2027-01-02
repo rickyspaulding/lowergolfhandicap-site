@@ -157,7 +157,6 @@
   try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (e) { saved = null; }
   if (Array.isArray(saved) && saved.length) saved.slice(0, MAX).forEach(addRow);
   else for (var i = 0; i < MIN; i++) addRow();
-  if (Array.isArray(saved) && saved.some(function (r) { return r && (r.rating || r.slope); })) setDetailed(true);
 
   // Preview helper for review screenshots: ?demo=1 fills sample rounds, calculates, and picks "putting".
   if (location.search.indexOf('demo=1') !== -1) {
