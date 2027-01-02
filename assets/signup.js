@@ -95,7 +95,7 @@
     if (title) title.textContent = 'Your result says ' + words[0] + ' ' + words[1] + ' costing you strokes?';
     if (!kitReady(cfg())) return;
     if (body) body.innerHTML = 'Get the free <strong>Lower Your Handicap in 30 Days</strong> putting plan: 15 minutes a day, drills you can do at home, and a tracker to see your progress.';
-    if (btn) btn.textContent = 'Send me the plan';
+    if (btn) btn.textContent = 'Get the plan';
     if (fine) fine.textContent = 'Free, and you can unsubscribe anytime. You\'ll also get my short newsletter about twice a month with drills and gear picks.';
   });
 })();
