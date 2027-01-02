@@ -58,7 +58,7 @@ Most 3-putts start with a long first putt that finishes well short or well past 
 2. **Mark each 3-putt** so you can see how often it happens.
 3. **Average your putts per round** and compare it with the table above, keeping in mind that it's only a rough guide.
 4. **Look at where the 3-putts start.** Were your first putts long? Did they finish short?
-5. **Run your rounds through the [handicap calculator](/#calculator)** to see your estimated handicap and get a drill for the part of your game that costs you the most strokes.
+5. **Run your rounds through the [handicap calculator](/golf-handicap-calculator/)** to see your estimated handicap and get a drill for the part of your game that costs you the most strokes.
 
 ## How do you lower your putts per round?
 
@@ -67,7 +67,7 @@ Most 3-putts start with a long first putt that finishes well short or well past 
 - **Warm up before you play.** A short routine helps you feel the speed of the greens. See [Pre-Round Putting Warmup](/pre-round-putting-warmup-routine/).
 - **Get your chips closer.** Leaving yourself shorter putts makes 2-putts easier.
 
-Put this drill into a 30-day plan. [Get the free putting plan →](#signup)
+Want one simple thing to work on each week? [Get my free weekly updates →](#signup)
 
 ## What gear helps if you want to practice at home?
 

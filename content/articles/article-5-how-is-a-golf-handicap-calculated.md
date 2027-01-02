@@ -67,9 +67,9 @@ Your **Handicap Index** is your portable number. Your **Course Handicap** is how
 
 ## How can you try this with the free handicap calculator?
 
-The [Lower Golf Handicap calculator](/#calculator) estimates your Handicap Index from 3 to 20 of your most recent rounds using the World Handicap System method above, including the table for fewer than 20 scores. It's an estimate: it doesn't apply the Playing Conditions Calculation or the caps, and it assumes 18-hole rounds. You can then pick where you lose the most strokes, such as putting, and it suggests a drill.
+The [Lower Golf Handicap calculator](/golf-handicap-calculator/) estimates your Handicap Index from 3 to 20 of your most recent rounds using the World Handicap System method above, including the table for fewer than 20 scores. It's an estimate: it doesn't apply the Playing Conditions Calculation or the caps, and it assumes 18-hole rounds. You can then pick where you lose the most strokes, such as putting, and it suggests a drill.
 
-Put this drill into a 30-day plan. [Get the free putting plan →](#signup)
+Want one simple thing to work on each week? [Get my free weekly updates →](#signup)
 
 ## FAQ
 

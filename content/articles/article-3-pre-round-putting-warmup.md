@@ -90,9 +90,9 @@ You can rehearse this routine at home on carpet or a putting mat, so it becomes 
 
 When you get to the course, the routine will feel natural.
 
-After a few rounds, run your scores through the [handicap calculator](/#calculator) to see whether your number is coming down.
+After a few rounds, run your scores through the [handicap calculator](/golf-handicap-calculator/) to see whether your number is coming down.
 
-Put this drill into a 30-day plan. [Get the free putting plan →](#signup)
+Want one simple thing to work on each week? [Get my free weekly updates →](#signup)
 
 ## What gear helps with a warmup routine?
 

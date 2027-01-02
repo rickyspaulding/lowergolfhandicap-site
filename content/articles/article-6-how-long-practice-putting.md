@@ -58,10 +58,10 @@ Consistency matters. Practicing a few days a week, even for short sessions, help
 
 - **Keep score.** Write down your best streak or points for each drill.
 - **Track your rounds.** Count your putts and 3-putts for 5 to 10 rounds.
-- **Check your handicap.** Run your recent rounds through the [handicap calculator](/#calculator) to see your estimated handicap and get a drill for the part of your game that costs you the most strokes.
+- **Check your handicap.** Run your recent rounds through the [handicap calculator](/golf-handicap-calculator/) to see your estimated handicap and get a drill for the part of your game that costs you the most strokes.
 - **Look at trends, not single days.** Some days will be better than others.
 
-Put this drill into a 30-day plan. [Get the free putting plan →](#signup)
+Want one simple thing to work on each week? [Get my free weekly updates →](#signup)
 
 ## How do you practice putting at home?
 

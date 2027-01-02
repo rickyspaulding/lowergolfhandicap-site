@@ -25,7 +25,7 @@ I went from an 18.2 handicap to a 4. Then life got busy and I slipped back to a 
 
 ## Step 1: How do you know your real starting number?
 
-Put your last few rounds into the [free handicap calculator](/#calculator). You need at least 3 rounds. More rounds give you a better estimate.
+Put your last few rounds into the [free handicap calculator](/golf-handicap-calculator/). You need at least 3 rounds. More rounds give you a better estimate.
 
 It helps to know what moves the number. Your Handicap Index comes from your best 8 Score Differentials out of your last 20 rounds. That means two things:
 
@@ -92,7 +92,7 @@ There's some evidence for this. Golf coach Will Shaw surveyed about 250 golfers 
 
 Source: [Golf Insider UK, How To Lower Your Handicap](https://golfinsideruk.com/how-to-lower-your-handicap/)
 
-If you only have 15 minutes a day, that's enough to start. Put these steps into a plan. [Get the free putting plan →](#signup)
+If you only have 15 minutes a day, that's enough to start. [Get my free weekly updates →](#signup)
 
 ## FAQ
 

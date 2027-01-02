@@ -105,9 +105,9 @@ Without watching, you rely on feel and tempo instead of steering the stroke with
 - 4 minutes: one-handed drill.
 - 3 minutes: eyes-closed putting for feel.
 
-A smoother stroke is one piece. The [handicap calculator](/#calculator) shows whether putting is where your strokes are going.
+A smoother stroke is one piece. The [handicap calculator](/golf-handicap-calculator/) shows whether putting is where your strokes are going.
 
-Put this drill into a 30-day plan. [Get the free putting plan →](#signup)
+Want one simple thing to work on each week? [Get my free weekly updates →](#signup)
 
 ## What gear helps with a smoother stroke?
 
