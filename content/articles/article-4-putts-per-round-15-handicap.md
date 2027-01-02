@@ -58,7 +58,7 @@ Most 3-putts start with a long first putt that finishes well short or well past 
 2. **Mark each 3-putt** so you can see how often it happens.
 3. **Average your putts per round** and compare it with the table above, keeping in mind that it's only a rough guide.
 4. **Look at where the 3-putts start.** Were your first putts long? Did they finish short?
-5. **Run your rounds through the [handicap calculator](/#calculator)** to see your estimated handicap and whether putting is your biggest leak.
+5. **Run your rounds through the [handicap calculator](/#calculator)** to see your estimated handicap and get a drill for the part of your game that costs you the most strokes.
 
 ## How do you lower your putts per round?
 

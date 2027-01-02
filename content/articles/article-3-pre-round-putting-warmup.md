@@ -90,7 +90,7 @@ You can rehearse this routine at home on carpet or a putting mat, so it becomes 
 
 When you get to the course, the routine will feel natural.
 
-After a few rounds, the [handicap calculator](/#calculator) can show whether putting is still your biggest leak.
+After a few rounds, run your scores through the [handicap calculator](/#calculator) to see whether your number is coming down.
 
 Put this drill into a 30-day plan. [Get the free putting plan →](#signup)
 

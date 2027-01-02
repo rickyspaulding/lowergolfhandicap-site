@@ -85,7 +85,7 @@ You don't need long sessions. Try this two or three times a week:
 
 Write down your scores so you can see them improve.
 
-If you want to see whether putting is your biggest leak, run a few recent rounds through the [handicap calculator](/#calculator).
+To see your estimated handicap, run a few recent rounds through the [handicap calculator](/#calculator). Then pick putting to get a drill.
 
 Put this drill into a 30-day plan. [Get the free putting plan →](#signup)
 
