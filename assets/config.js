@@ -1,6 +1,6 @@
 /* Kit signup — the only place that connects the email form.
-   Kit is not set up yet. Leave kitFormAction as an empty string and the
-   form will not submit. Nothing the visitor types is sent or stored.
+   Connected Jan 1, 2027 to the Kit form "Handicap calculator" (10432038).
+   Empty kitFormAction to turn signup off; the site then links to the drill plan.
 
    When the Kit form exists:
    1. Open the form in Kit → Embed → HTML.
@@ -13,10 +13,10 @@
    6. planUrl is where the placeholder message sends people until a 30-day PDF exists.
 */
 window.LGH_CONFIG = {
-  kitFormAction: "",
+  kitFormAction: "https://app.kit.com/forms/10432038/subscriptions",
   kitFormId: "",
   kitFormIdField: "form_id",
-  lessonsFieldName: "lessons_waitlist",
+  lessonsFieldName: "fields[lessons_waitlist]",
   lessonsFieldValue: "yes",
   planUrl: "/drill-plan.html"
 };

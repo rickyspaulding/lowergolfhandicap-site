@@ -892,3 +892,9 @@ table.data th, table.tracker thead th { background: var(--fairway); color: var(-
   .check-week { break-inside: avoid; }
   .practice-check { padding: 4px 6px; }
 }
+
+/* Signup under the calculator result */
+.signup-note { display: none; }
+.result-signup { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line); text-align: left; }
+.result-signup h3 { margin: 0 0 4px; }
+.result-signup .hint.small { margin: 12px 0 0; }
