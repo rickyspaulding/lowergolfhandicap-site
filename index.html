@@ -78,20 +78,22 @@
   <div class="stage">
     <section class="card calc-card" id="calculator" aria-labelledby="calc-h">
       <p class="section-kicker">Free calculator</p>
-      <h2 id="calc-h">Enter your recent rounds</h2>
-      <p class="hint">Course rating and slope are on the scorecard, usually next to the tees you played. Don't know them? Leave them blank and we'll use <strong>72 rating / 113 slope</strong> (an average course), which is less accurate.</p>
+      <h2 id="calc-h">Enter your last 3 scores</h2>
+      <p class="hint">Just your total for 18 holes. That's all you need for a quick estimate.</p>
       <form id="calc-form" novalidate>
-        <table class="rounds">
+        <table class="rounds simple" id="rounds-table">
           <thead><tr><th scope="col">#</th><th scope="col">Score</th><th scope="col">Rating</th><th scope="col">Slope</th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
           <tbody id="rounds"></tbody>
         </table>
+        <p class="detail-toggle"><button type="button" class="link-button" id="toggle-detail" aria-expanded="false" aria-controls="rounds-table">Know your course rating and slope? Add them for a better number</button></p>
+        <p id="detail-hint" class="hint small" hidden>Both are on the scorecard, usually next to the tees you played. Leave any you don't know blank.</p>
         <div class="calc-actions">
           <button type="button" class="btn ghost" id="add-round">+ Add another round</button>
           <button type="button" class="btn ghost" id="sample-rounds">Load sample rounds</button>
           <button type="button" class="btn text-button" id="clear-rounds">Clear</button>
         </div>
         <p id="rounds-status" class="hint small" role="status" aria-live="polite"></p>
-        <p class="hint small">Use at least 3 rounds. More rounds (up to 20) give a better estimate.</p>
+        <p class="hint small">Have more scores? Add up to 20 for a better estimate.</p>
         <p id="form-error" class="error" role="alert" hidden></p>
         <button type="submit" class="btn wide">Calculate my handicap</button>
       </form>
@@ -99,7 +101,9 @@
 
     <section class="card course-card" aria-labelledby="course-h">
       <p class="section-kicker">On-course planning</p>
-      <h2 id="course-h">Course handicap &amp; target score</h2>
+      <h2 id="course-h">Target scores &amp; course handicap</h2>
+      <details class="course-details">
+      <summary>Playing a certain course? See how many strokes you get</summary>
       <p class="hint">Use your Handicap Index and the course details from the scorecard. Course Handicap follows the WHS formula and rounds to a whole stroke.</p>
       <form id="course-form" class="course-form" novalidate>
         <label>Handicap Index<input id="course-index" type="number" inputmode="decimal" step="0.1" min="-10" max="54" value="18.0" required></label>
@@ -113,6 +117,7 @@
         <p class="label">Your course handicap</p><p id="course-strokes" class="big">–</p>
         <p id="course-math" class="hint small"></p>
       </div>
+      </details>
       <div class="target-breakdown">
         <h3>Simple scoring targets</h3>
         <p class="hint small">Practice benchmarks, not a score guarantee. A good day and course setup can shift each number.</p>
@@ -127,7 +132,7 @@
       <p class="label">Your estimated handicap</p>
       <p id="r-index" class="big">–</p>
       <p id="r-how" class="hint small"></p>
-      <p id="r-default" class="hint small" hidden>Some rounds used the default 72 / 113. Add the real rating and slope for a better number.</p>
+      <p id="r-default" class="hint small" hidden>This is a quick estimate that treats your course as average (72 rating, 113 slope). Your real number may be a few strokes different.</p>
       <p class="hint small">This is an estimate, not an official Handicap Index®. For an official one, join a club through your golf association (GHIN in the U.S.).</p>
       <div class="email result-signup">
         <h3>Want to bring that number down?</h3>
@@ -139,7 +144,7 @@
             <button type="submit" class="btn">Get the plan</button>
           </div>
         </form>
-        <p class="hint small">You'll also get my short newsletter about twice a month. Unsubscribe anytime. Your scores stay in your browser.</p>
+        <p class="hint small">You'll also get my short newsletter about twice a month, with tips and the occasional offer. Unsubscribe anytime. Your scores stay in your browser.</p>
         <p class="email-msg" data-signup-msg role="status" hidden></p>
       </div>
     </section>
@@ -224,7 +229,7 @@
         </div>
         <label class="check"><input type="checkbox" data-lessons value="yes"> I&#x27;m interested in virtual putting/golf lessons</label>
       </form>
-      <p class="hint small" data-signup-fine>Free. You'll also get my short newsletter about twice a month with drills and gear picks. Unsubscribe anytime.</p>
+      <p class="hint small" data-signup-fine>Free. You'll also get my short newsletter about twice a month, with tips and the occasional offer. Unsubscribe anytime.</p>
       <p class="hint small">You can also <a href="/drill-plan.html">read the free 4-week drill plan</a> on this site.</p>
       <p class="email-msg" data-signup-msg role="status" hidden></p>
     </div>
