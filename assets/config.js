@@ -18,5 +18,8 @@ window.LGH_CONFIG = {
   kitFormIdField: "form_id",
   lessonsFieldName: "fields[lessons_waitlist]",
   lessonsFieldValue: "yes",
-  planUrl: "/drill-plan.html"
+  planUrl: "/drill-plan.html",
+  // Kit form "Golf quiz" (10432518). It has no confirmation email and sends people to /my-plan/.
+  quizFormAction: "https://app.kit.com/forms/10432518/subscriptions",
+  weakSpotFieldName: "fields[biggest_golf_struggle]"
 };

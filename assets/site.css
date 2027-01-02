@@ -914,3 +914,7 @@ table.data th, table.tracker thead th { background: var(--fairway); color: var(-
   .rounds.simple td:nth-child(2) { grid-column: auto; }
   .rounds.simple td:nth-child(2) .field span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
+
+.mast-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+.mast-link { color: #f7f3ea; padding: 12px 0; }
+.mast-link:hover { color: #fff; }
