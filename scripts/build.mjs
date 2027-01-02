@@ -298,10 +298,10 @@ function header(current) {
     <a class="brand" href="/" aria-label="Lower Golf Handicap home">${MARK}<span class="word"><span class="word-main">Lower Golf</span><span class="word-sub">Handicap</span><span class="brand-tagline">From 18.2 toward scratch.</span></span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle-bars"></span><span class="sr">Menu</span></button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
-      ${item('/#calculator', 'Calculator', 'calculator')}
-      ${item('/blog/', 'Putting tips', 'blog')}
-      ${item('/drill-plan.html', 'Drill plan', 'plan')}
-      ${item('/#about', 'About', 'about')}
+      ${item('/#weekly', 'Weekly updates', 'weekly')}
+      ${item('/blog/', 'Golf tips', 'blog')}
+      ${item('/golf-handicap-calculator/', 'Calculator', 'calculator')}
+      ${item('/#about', 'My story', 'about')}
     </nav>
   </div>
 </header>`;
@@ -312,39 +312,39 @@ function footer() {
   <div class="foot-grid">
     <a class="brand" href="/" aria-label="Lower Golf Handicap home">${MARK_LIGHT}<span class="word"><span class="word-main">Lower Golf</span><span class="word-sub">Handicap</span><span class="brand-tagline">From 18.2 toward scratch.</span></span></a>
     <nav class="foot-links" aria-label="Footer">
-      <a href="/#calculator">Handicap calculator</a>
-      <a href="/blog/">Putting tips</a>
-      <a href="/drill-plan.html">Drill plan</a>
+      <a href="/#weekly">Weekly updates</a>
+      <a href="/blog/">Golf tips</a>
+      <a href="/golf-handicap-calculator/">Handicap calculator</a>
+      <a href="/gear/">My golf gear</a>
+      <a href="https://www.instagram.com/lowergolfhandicap/" rel="me noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@rickyspauldinggolf" rel="me noopener" target="_blank">TikTok</a>
+      <a href="https://www.youtube.com/@lowergolfhandicap" rel="me noopener" target="_blank">YouTube</a>
       <a href="/privacy/">Privacy</a>
-      <a href="https://www.amazon.com/shop/swissarmykn01" rel="sponsored noopener" target="_blank">Amazon Storefront</a>
     </nav>
     <p class="disclosure">#ad — As an Amazon Associate I earn from qualifying purchases. Scores you enter in the calculator stay in your browser and are never sent or stored.</p>
   </div>
 </footer>`;
 }
 function signupBox() {
-  return `<section class="signup-band email" id="signup" aria-labelledby="signup-h">
-  <div class="book" aria-hidden="true">
-    <p class="book-kicker">Free plan</p>
-    <p class="book-title">Lower Your Handicap in 30 Days</p>
-    <p class="book-rule"></p>
-    <p class="book-note">Putting drills<br>15 minutes a day</p>
-  </div>
-  <div>
-    <p class="signup-note">Email signup isn't connected yet. Nothing you type is sent or stored.</p>
-    <h2 id="signup-h">Want a plan, not just a drill?</h2>
-    <p class="hint">Get the free <strong>Lower Your Handicap in 30 Days</strong> putting plan, plus the <a href="/#calculator">handicap calculator</a> to see where your strokes are going.</p>
-    <form class="signup-form" method="post" action="" onsubmit="return false">
-      <div class="email-row">
-        <label class="sr" for="email">Email address</label>
-        <input id="email" name="email_address" type="email" autocomplete="email" placeholder="you@example.com" required>
-        <button type="submit" class="btn light">Get the plan</button>
-      </div>
-      <label class="check"><input type="checkbox" data-lessons value="yes"> I'm interested in virtual putting/golf lessons</label>
-    </form>
-    <p class="hint small">Free. You'll also get my short newsletter about twice a month, with tips and the occasional offer. Unsubscribe anytime.</p>
-    <p class="email-msg" data-signup-msg role="status" hidden></p>
-  </div>
+  return `<section class="weekly in-article" id="signup" aria-labelledby="signup-h">
+    <div class="weekly-in">
+      <h2 id="signup-h">One simple thing to work on, every week</h2>
+      <form class="weekly-form" method="post" action="" onsubmit="return false">
+        <label for="post-weak">What costs you the most strokes?</label>
+        <select id="post-weak" required>
+          <option value="">Pick one</option>
+          <option value="lost">Lost balls</option>
+          <option value="drives">Bad drives</option>
+          <option value="irons">Bad iron shots</option>
+          <option value="chipping">Chipping</option>
+          <option value="putting">Putting</option>
+        </select>
+        <label for="post-email">Your email</label>
+        <input id="post-email" name="email_address" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <button type="submit" class="btn light">Send me weekly updates</button>
+        <p class="small fine">Free. You'll get a drill right away, then weekly emails with tips and the occasional offer. Unsubscribe anytime.</p>
+      </form>
+    </div>
 </section>`;
 }
 function authorBox() {
@@ -353,7 +353,7 @@ function authorBox() {
     <p class="monogram" aria-hidden="true">RS</p>
     <div>
       <h2>About the author</h2>
-      <p>Ricky runs <a href="/#about">Lower Golf Handicap</a>. He went from an 18.2 handicap to a 4 at his best, slipped back to a 7 when life got busy, and is working back down with the same drills he shares here. He built the <a href="/#calculator">free handicap calculator</a> on this site to help golfers see where their strokes are going.</p>
+      <p>Ricky runs <a href="/#about">Lower Golf Handicap</a>. He went from an 18.2 handicap to a 4 at his best, slipped back to a 7 when life got busy, and is working his way down again. He's a golfer, not a certified coach. He built the <a href="/golf-handicap-calculator/">free handicap calculator</a> on this site to help golfers see where their strokes are going.</p>
     </div>
   </div>
 </aside>`;
@@ -389,7 +389,7 @@ function shell({ title, description, canonical, ogType, published, body, current
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=20270101f">
 <script>document.documentElement.classList.add("js")</script>
 ${jsonLd.join('\n')}
 </head>
@@ -401,8 +401,9 @@ ${body}
 </main>
 ${footer()}
 <script src="/assets/nav.js"></script>
-<script src="/assets/config.js"></script>
-<script src="/assets/signup.js"></script>
+<script src="/assets/config.js?v=20270101f"></script>
+<script src="/assets/quiz.js?v=20270101f"></script>
+<script src="/assets/signup.js?v=20270101f"></script>
 </body>
 </html>
 `;
@@ -441,7 +442,7 @@ function articlePage(article, bySlug) {
     ${related.map((r) => `<li><a href="/${r.fm.slug}/">${esc(r.fm.title)}</a></li>`).join('\n    ')}
   </ul>
 </aside>` : '';
-  const crumbs = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Putting tips</a> / <span>${esc(fm.title)}</span></nav>`;
+  const crumbs = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/blog/">Golf tips</a> / <span>${esc(fm.title)}</span></nav>`;
   const hero = photo ? `<figure class="article-hero">${photoTag(photo, false)}</figure>` : '';
   const body = `${hero}
 <div class="measure">
@@ -503,7 +504,7 @@ ${authorBox()}
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
-      { '@type': 'ListItem', position: 2, name: 'Putting tips', item: `${ORIGIN}/blog/` },
+      { '@type': 'ListItem', position: 2, name: 'Golf tips', item: `${ORIGIN}/blog/` },
       { '@type': 'ListItem', position: 3, name: fm.title, item: url }
     ]
   });
@@ -532,8 +533,8 @@ function blogPage(articles) {
   }).join('\n');
   const body = `<div class="page-intro measure">
   <p class="section-kicker">The journal</p>
-  <h1>Putting tips</h1>
-  <p class="hint">Short guides on lag putting, a repeatable stroke, and the questions golfers ask about putts and handicaps. Each one links to the free <a href="/#calculator">handicap calculator</a>.</p>
+  <h1>Golf tips</h1>
+  <p class="hint">Short guides on lag putting, a repeatable stroke, and the questions golfers ask about putts and handicaps. Each one links to the free <a href="/golf-handicap-calculator/">handicap calculator</a>.</p>
 </div>
 <div class="card-grid blog-grid">
 ${cards}
@@ -541,7 +542,7 @@ ${cards}
   const jsonLd = jsonScript({
     '@context': 'https://schema.org',
     '@type': 'Blog',
-    name: 'Putting Tips',
+    name: 'Golf Tips',
     url: `${ORIGIN}/blog/`,
     description,
     publisher: { '@type': 'Organization', name: 'Lower Golf Handicap', url: `${ORIGIN}/` },
@@ -555,7 +556,7 @@ ${cards}
     }))
   });
   return shell({
-    title: 'Putting Tips | Lower Golf Handicap',
+    title: 'Golf Tips | Lower Golf Handicap',
     description,
     canonical: `${ORIGIN}/blog/`,
     ogType: 'website',
@@ -573,11 +574,10 @@ function privacyPage() {
 <p>This page explains what Lower Golf Handicap does with information on lowergolfhandicap.com. The site is run by Ricky Spaulding.</p>
 <h2>What does the handicap calculator store?</h2>
 <p>The calculator runs in your browser. The scores, course ratings, and slopes you type stay on your device. The site does not send them anywhere and does not store them.</p>
-<h2>What does the quiz store?</h2>
-<p>The quiz runs in your browser. Your answers are saved on your device so your first drill can open. If you sign up, your email address and your weak spot, such as putting, are sent to Kit so Ricky can email you drills, tips, and offers that fit. Your other answers are not sent.</p>
-<h2>What does the email form collect?</h2>
-<p>The signup form asks for an email address so you can get the free Lower Your Handicap in 30 Days putting plan and a short newsletter about twice a month. The newsletter has golf tips and sometimes offers for free or paid products. An optional checkbox reads "I'm interested in virtual putting/golf lessons." Leave it unchecked if you do not want that note.</p>
-<p>Signups go to Kit (kit.com), the email service that stores the list and sends the emails. Kit receives your email address and, if you check the box, the fact that you want to hear when virtual lessons are available. Kit may also record basic details of the signup, such as the time and your IP address. The scores you enter in the calculator are not sent with it. Signing up adds you to the newsletter list right away. Every newsletter has an unsubscribe link, and you can use it anytime. The site does not sell email addresses.</p>
+<h2>What do you get when you sign up?</h2>
+<p>The signup form and the quiz ask for your email address and the part of your game that costs you the most strokes, such as putting. You get a drill right away, then weekly emails with golf tips. Some emails have offers for free or paid products.</p>
+<p>Your email address, that answer, and the link or page you signed up from, such as Instagram, go to Kit (kit.com), the service that stores the list and sends the emails. Kit may also record basic details of the signup, such as the time and your IP address. Signing up adds you to the list right away. Every email has an unsubscribe link, and you can use it anytime. The site does not sell email addresses.</p>
+<p>Your answers are also saved on your device so your first drill can open. Calculator scores and your other quiz answers are never sent.</p>
 <h2>What about Amazon links?</h2>
 <p>Some pages link to Amazon, including Ricky's Amazon Storefront and product pages. Those are affiliate links. #ad — As an Amazon Associate I earn from qualifying purchases. Pages that include those links show that disclosure next to the links and in the footer.</p>
 <p>If you follow a link, you are on Amazon, and Amazon's own privacy policy applies. This site does not control Amazon's cookies or accounts.</p>
@@ -633,10 +633,10 @@ function writeSitemap(locs) {
 
 function writeLlms() {
   const text = `# Lower Golf Handicap
-> Free golf handicap calculator and putting tips to help golfers lower their handicap.
+> Weekly updates and simple tips on how to lower your golf handicap, from Ricky, a golfer who went from an 18.2 handicap to a 4 and is now a 7 working his way lower.
 
 ## Tools
-- [Free Golf Handicap Calculator](${ORIGIN}/#calculator): estimates a Handicap Index from recent rounds using the World Handicap System method.
+- [Free Golf Handicap Calculator](${ORIGIN}/golf-handicap-calculator/): estimates a Handicap Index from recent rounds using the World Handicap System method.
 - [Golf practice quiz](${ORIGIN}/quiz/): 3 taps to find your weak spot, then one simple drill a week by email for 4 weeks.
 - [4-week drill plan](${ORIGIN}/drill-plan.html): printable drills for putting, approach shots, driving, and penalties.
 
@@ -654,7 +654,7 @@ function writeLlms() {
 - [How Long Should You Practice Putting Each Day?](${ORIGIN}/how-long-should-you-practice-putting-each-day/)
 
 ## Also on this site
-- [Putting tips](${ORIGIN}/blog/)
+- [Golf tips](${ORIGIN}/blog/)
 - [Privacy](${ORIGIN}/privacy/)
 `;
   fs.writeFileSync(path.join(root, 'llms.txt'), text);
@@ -685,7 +685,9 @@ writeLlms();
 writeSitemap([
   [`${ORIGIN}/`, SITE_UPDATED],
   [`${ORIGIN}/blog/`, SITE_UPDATED],
+  [`${ORIGIN}/golf-handicap-calculator/`, SITE_UPDATED],
   [`${ORIGIN}/quiz/`, SITE_UPDATED],
+  [`${ORIGIN}/gear/`, SITE_UPDATED],
   [`${ORIGIN}/drill-plan.html`, SITE_UPDATED],
   [`${ORIGIN}/privacy/`, PRIVACY_DATE],
   ...articles.map((a) => [`${ORIGIN}/${a.fm.slug}/`, a.fm.updated || DATE])

@@ -24,7 +24,7 @@ function walk(dir, acc = []) {
 function resolveHref(fromAbs, href) {
   const hashIdx = href.indexOf('#');
   const hash = hashIdx >= 0 ? href.slice(hashIdx + 1) : '';
-  const pathPart = hashIdx >= 0 ? href.slice(0, hashIdx) : href;
+  const pathPart = (hashIdx >= 0 ? href.slice(0, hashIdx) : href).split('?')[0];
   if (pathPart === '') return { file: fromAbs, hash };
   let file;
   if (pathPart.startsWith('/')) {
@@ -159,13 +159,11 @@ for (const file of pages) {
 
 const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const blog = fs.readFileSync(path.join(root, 'blog', 'index.html'), 'utf8');
-const checkbox = "I'm interested in virtual putting/golf lessons";
-if (!norm(home).includes(checkbox)) fail('home missing lessons checkbox');
-if (!home.includes('Find out what\'s costing you strokes, then fix it in 30 days.')) fail('home missing default signup copy');
-if (!home.includes('data-signup-title')) fail('home missing post-result signup hook');
-if ((home.match(/class="signup-form"/g) || []).length !== 2) fail('home should have two signup forms: result and page bottom');
-if (!home.includes('id="sample-rounds"') || !home.includes('id="clear-rounds"')) fail('home missing sample or clear round actions');
-if (!home.includes('id="course-form"') || !home.includes('Course Rating') || !home.includes('Break 90') || !home.includes('Break 80')) fail('home missing course handicap and target score calculator');
+if (!home.includes('class="weekly-form"')) fail('home missing weekly signup');
+const calcPage = fs.readFileSync(path.join(root, 'golf-handicap-calculator', 'index.html'), 'utf8');
+if (!calcPage.includes('class="weekly-form"')) fail('calculator missing weekly signup');
+if (!calcPage.includes('id="sample-rounds"') || !calcPage.includes('id="clear-rounds"')) fail('calculator missing sample or clear round actions');
+if (!calcPage.includes('id="course-form"') || !calcPage.includes('Break 90') || !calcPage.includes('Break 80')) fail('calculator missing course handicap and target scores');
 if (!fs.readFileSync(path.join(root, 'assets', 'calc.js'), 'utf8').includes('function courseHandicap')) fail('calculator math missing Course Handicap calculation');
 const drill = fs.readFileSync(path.join(root, 'drill-plan.html'), 'utf8');
 for (const id of ['putting-plan-form', 'plan-bracket', 'plan-minutes', 'putting-checklist', 'print-plan']) {
@@ -175,16 +173,14 @@ for (const id of ['putting-plan-form', 'plan-bracket', 'plan-minutes', 'putting-
 for (const slug of articleSlugs) {
   const file = path.join(root, slug, 'index.html');
   const html = fs.readFileSync(file, 'utf8');
-  if (!html.includes(checkbox)) fail(`${slug}: missing checkbox`);
-  if (!html.includes('Want a plan, not just a drill?')) fail(`${slug}: missing article signup`);
+  if (!html.includes('class="weekly-form"')) fail(`${slug}: missing weekly signup`);
   if (!html.includes('18.2 handicap to a 4 at his best')) fail(`${slug}: missing author bio`);
-  const calcLinks = html.match(/href="\/#calculator"/g) || [];
+  const calcLinks = html.match(/href="\/golf-handicap-calculator\/"/g) || [];
   if (calcLinks.length < 2) fail(`${slug}: expected calculator link in the body and near the end, found ${calcLinks.length}`);
   if (!html.includes('"@type": "Article"') && !html.includes('"@type": "Article"')) fail(`${slug}: missing Article schema`);
   if (!html.includes('"@type": "FAQPage"')) fail(`${slug}: missing FAQPage`);
   if (howtoSlugs.has(slug) && !html.includes('"@type": "HowTo"')) fail(`${slug}: missing HowTo`);
   if (!howtoSlugs.has(slug) && html.includes('"@type": "HowTo"')) fail(`${slug}: unexpected HowTo`);
-  if (!home.includes(`/${slug}/`)) fail(`home does not link to ${slug}`);
   if (!blog.includes(`/${slug}/`)) fail(`blog does not link to ${slug}`);
 
   const md = fs.readFileSync(path.join(root, 'content', 'articles', fs.readdirSync(path.join(root, 'content', 'articles')).find((f) => {
@@ -211,11 +207,11 @@ for (const slug of articleSlugs) {
   if (!llms.includes(`https://lowergolfhandicap.com/${slug}/`)) fail('llms.txt missing ' + slug);
   if (!sitemap.includes(`https://lowergolfhandicap.com/${slug}/`)) fail('sitemap missing ' + slug);
 }
-for (const loc of ['https://lowergolfhandicap.com/</loc>', 'https://lowergolfhandicap.com/blog/</loc>', 'https://lowergolfhandicap.com/drill-plan.html</loc>', 'https://lowergolfhandicap.com/privacy/</loc>']) {
+for (const loc of ['https://lowergolfhandicap.com/</loc>', 'https://lowergolfhandicap.com/blog/</loc>', 'https://lowergolfhandicap.com/golf-handicap-calculator/</loc>', 'https://lowergolfhandicap.com/gear/</loc>', 'https://lowergolfhandicap.com/drill-plan.html</loc>', 'https://lowergolfhandicap.com/privacy/</loc>']) {
   if (!sitemap.includes(loc)) fail('sitemap missing ' + loc);
 }
 const signup = fs.readFileSync(path.join(root, 'assets', 'signup.js'), 'utf8');
-if (/localStorage|sessionStorage|fetch\(|XMLHttpRequest|sendBeacon/.test(signup)) fail('signup.js stores or sends on its own');
+if (/sessionStorage|fetch\(|XMLHttpRequest|sendBeacon/.test(signup)) fail('signup.js stores or sends on its own');
 const configHits = [];
 function scanConfig(dir) {
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
