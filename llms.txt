@@ -3,6 +3,7 @@
 
 ## Tools
 - [Free Golf Handicap Calculator](https://lowergolfhandicap.com/#calculator): estimates a Handicap Index from recent rounds using the World Handicap System method.
+- [Golf practice quiz](https://lowergolfhandicap.com/quiz/): 9 questions that estimate your handicap, find your weak spot, and build a 30-day practice plan.
 - [4-week drill plan](https://lowergolfhandicap.com/drill-plan.html): printable drills for putting, approach shots, driving, and penalties.
 
 ## Start here
