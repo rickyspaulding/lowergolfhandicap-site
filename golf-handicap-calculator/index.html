@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Golf Handicap Calculator | Lower Golf Handicap</title>
+<meta name="description" content="Free, simple golf handicap calculator. Enter your last 3 scores to get an estimated handicap. No slope or rating needed.">
+<link rel="canonical" href="https://lowergolfhandicap.com/golf-handicap-calculator/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#14382b">
+<!-- TODO(Ricky): paste the code from Pinterest > Settings > Claimed accounts > Claim website > "Add HTML tag" -->
+<meta name="p:domain_verify" content="PINTEREST_VERIFICATION_CODE_HERE">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lower Golf Handicap">
+<meta property="og:title" content="Free Golf Handicap Calculator">
+<meta property="og:description" content="Free, simple golf handicap calculator. Enter your last 3 scores to get an estimated handicap. No slope or rating needed.">
+<meta property="og:url" content="https://lowergolfhandicap.com/golf-handicap-calculator/">
+<meta property="og:image" content="https://lowergolfhandicap.com/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Golf Handicap Calculator">
+<meta name="twitter:description" content="Free, simple golf handicap calculator. Enter your last 3 scores to get an estimated handicap. No slope or rating needed.">
+<meta name="twitter:image" content="https://lowergolfhandicap.com/assets/og-image.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=20270101f">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [
+    {"@type": "WebApplication", "name": "Free Golf Handicap Calculator", "url": "https://lowergolfhandicap.com/golf-handicap-calculator/",
+     "applicationCategory": "SportsApplication", "operatingSystem": "Any", "isAccessibleForFree": true,
+     "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+     "description": "Estimates a World Handicap System index from your recent rounds (score, course rating and slope)."}
+]}
+</script>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/" aria-label="Lower Golf Handicap home">
+      <img class="mark" src="/assets/brand-mark.svg" alt="">
+      <span class="word"><span class="word-main">Lower Golf</span><span class="word-sub">Handicap</span><span class="brand-tagline">From 18.2 toward scratch.</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle-bars"></span><span class="sr">Menu</span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="/#weekly">Weekly updates</a>
+      <a href="/blog/">Golf tips</a>
+      <a href="/golf-handicap-calculator/">Calculator</a>
+      <a href="/#about">My story</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content">
+  <div class="page-intro measure"><h1>Golf handicap calculator</h1></div>
+  <div class="stage flat">
+    <section class="card calc-card" id="calculator" aria-labelledby="calc-h">
+      <p class="section-kicker">Free calculator</p>
+      <h2 id="calc-h">Enter your last 3 scores</h2>
+      <p class="hint">Just your total for 18 holes. That's all you need for a quick estimate.</p>
+      <form id="calc-form" novalidate>
+        <table class="rounds simple" id="rounds-table">
+          <thead><tr><th scope="col">#</th><th scope="col">Score</th><th scope="col">Rating</th><th scope="col">Slope</th><th scope="col"><span class="sr">Remove</span></th></tr></thead>
+          <tbody id="rounds"></tbody>
+        </table>
+        <p class="detail-toggle"><button type="button" class="link-button" id="toggle-detail" aria-expanded="false" aria-controls="rounds-table">Know your course rating and slope? Add them for a better number</button></p>
+        <p id="detail-hint" class="hint small" hidden>Both are on the scorecard, usually next to the tees you played. Leave any you don't know blank.</p>
+        <div class="calc-actions">
+          <button type="button" class="btn ghost" id="add-round">+ Add another round</button>
+          <button type="button" class="btn ghost" id="sample-rounds">Load sample rounds</button>
+          <button type="button" class="btn text-button" id="clear-rounds">Clear</button>
+        </div>
+        <p id="rounds-status" class="hint small" role="status" aria-live="polite"></p>
+        <p class="hint small">Have more scores? Add up to 20 for a better estimate.</p>
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <button type="submit" class="btn wide">Calculate my handicap</button>
+      </form>
+    </section>
+
+    <section class="card course-card" aria-labelledby="course-h">
+      <p class="section-kicker">On-course planning</p>
+      <h2 id="course-h">Target scores &amp; course handicap</h2>
+      <details class="course-details">
+      <summary>Playing a certain course? See how many strokes you get</summary>
+      <p class="hint">Use your Handicap Index and the course details from the scorecard. Course Handicap follows the WHS formula and rounds to a whole stroke.</p>
+      <form id="course-form" class="course-form" novalidate>
+        <label>Handicap Index<input id="course-index" type="number" inputmode="decimal" step="0.1" min="-10" max="54" value="18.0" required></label>
+        <label>Slope Rating<input id="course-slope" type="number" inputmode="numeric" min="55" max="155" value="113" required></label>
+        <label>Course Rating<input id="course-rating" type="number" inputmode="decimal" step="0.1" min="55" max="80" value="72.0" required></label>
+        <label>Par<input id="course-par" type="number" inputmode="numeric" min="50" max="90" value="72" required></label>
+        <button class="btn" type="submit">Calculate course handicap</button>
+      </form>
+      <p id="course-error" class="error" role="alert" hidden></p>
+      <div id="course-result" class="course-result" aria-live="polite" hidden>
+        <p class="label">Your course handicap</p><p id="course-strokes" class="big">–</p>
+        <p id="course-math" class="hint small"></p>
+      </div>
+      </details>
+      <div class="target-breakdown">
+        <h3>Simple scoring targets</h3>
+        <p class="hint small">Practice benchmarks, not a score guarantee. A good day and course setup can shift each number.</p>
+        <div class="target-grid">
+          <article><h4>Break 90</h4><p><strong>Fairways</strong><span>6 of 14</span></p><p><strong>Greens in regulation</strong><span>6 of 18</span></p><p><strong>Putts</strong><span>34 or fewer</span></p></article>
+          <article><h4>Break 80</h4><p><strong>Fairways</strong><span>8 of 14</span></p><p><strong>Greens in regulation</strong><span>10 of 18</span></p><p><strong>Putts</strong><span>32 or fewer</span></p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="result" class="card result" hidden aria-live="polite">
+      <p class="label">Your estimated handicap</p>
+      <p id="r-index" class="big">–</p>
+      <p id="r-how" class="hint small"></p>
+      <p id="r-default" class="hint small" hidden>This is a quick estimate that treats your course as average (72 rating, 113 slope). Your real number may be a few strokes different.</p>
+      <p class="hint small">This is an estimate, not an official Handicap Index®. For an official one, join a club through your golf association (GHIN in the U.S.).</p>
+      <div class="result-signup">
+        <h3>Want to bring that number down?</h3>
+        <form class="weekly-form" method="post" action="" onsubmit="return false">
+        <label for="calc-weak">What costs you the most strokes?</label>
+        <select id="calc-weak" required>
+          <option value="">Pick one</option>
+          <option value="lost">Lost balls</option>
+          <option value="drives">Bad drives</option>
+          <option value="irons">Bad iron shots</option>
+          <option value="chipping">Chipping</option>
+          <option value="putting">Putting</option>
+        </select>
+        <label for="calc-email">Your email</label>
+        <input id="calc-email" name="email_address" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <button type="submit" class="btn">Send me weekly updates</button>
+        <p class="small fine">Free. You'll get a drill right away, then weekly emails with tips and the occasional offer. Unsubscribe anytime.</p>
+      </form>
+      </div>
+    </section>
+
+    <section id="leak" class="card" hidden aria-labelledby="leak-h">
+      <h2 id="leak-h">Where do you lose the most strokes?</h2>
+      <p class="hint">Optional. Pick one and I'll give you one drill to start with.</p>
+      <div class="choices" role="group" aria-label="Where you lose the most strokes">
+        <button type="button" class="choice" data-leak="putting">Putting</button>
+        <button type="button" class="choice" data-leak="approach">Approach shots</button>
+        <button type="button" class="choice" data-leak="tee">Driving</button>
+        <button type="button" class="choice" data-leak="penalties">Penalties</button>
+      </div>
+      <div id="plan" hidden>
+        <h3>Your drill</h3>
+        <p id="p-drill"></p>
+        <p id="p-guide" class="hint"></p>
+        <h3>Training aids that help</h3>
+        <ul id="p-aids" class="aids"></ul>
+        <p class="disclosure">#ad — As an Amazon Associate I earn from qualifying purchases.</p>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="foot-grid">
+    <a class="brand" href="/" aria-label="Lower Golf Handicap home">
+      <img class="mark" src="/assets/brand-mark.svg" alt="">
+      <span class="word"><span class="word-main">Lower Golf</span><span class="word-sub">Handicap</span><span class="brand-tagline">From 18.2 toward scratch.</span></span>
+    </a>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/#weekly">Weekly updates</a>
+      <a href="/blog/">Golf tips</a>
+      <a href="/golf-handicap-calculator/">Handicap calculator</a>
+      <a href="/gear/">My golf gear</a>
+      <a href="https://www.instagram.com/lowergolfhandicap/" rel="me noopener" target="_blank">Instagram</a>
+      <a href="https://www.tiktok.com/@rickyspauldinggolf" rel="me noopener" target="_blank">TikTok</a>
+      <a href="https://www.youtube.com/@lowergolfhandicap" rel="me noopener" target="_blank">YouTube</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+    <p class="disclosure">#ad — As an Amazon Associate I earn from qualifying purchases. Scores you enter in the calculator stay in your browser and are never sent or stored.</p>
+  </div>
+</footer>
+<script src="/assets/nav.js"></script>
+<script src="/assets/config.js?v=20270101f"></script>
+<script src="/assets/calc.js?v=20270101f"></script>
+<script src="/assets/quiz.js?v=20270101f"></script>
+<script src="/assets/signup.js?v=20270101f"></script>
+<script src="/assets/app.js?v=20270101f"></script>
+</body>
+</html>
