@@ -162,7 +162,7 @@ const checkbox = "I'm interested in virtual putting/golf lessons";
 if (!norm(home).includes(checkbox)) fail('home missing lessons checkbox');
 if (!home.includes('Find out what\'s costing you strokes, then fix it in 30 days.')) fail('home missing default signup copy');
 if (!home.includes('data-signup-title')) fail('home missing post-result signup hook');
-if ((home.match(/class="signup-form"/g) || []).length !== 1) fail('home should have one signup form');
+if ((home.match(/class="signup-form"/g) || []).length !== 2) fail('home should have two signup forms: result and page bottom');
 if (!home.includes('id="sample-rounds"') || !home.includes('id="clear-rounds"')) fail('home missing sample or clear round actions');
 if (!home.includes('id="course-form"') || !home.includes('Course Rating') || !home.includes('Break 90') || !home.includes('Break 80')) fail('home missing course handicap and target score calculator');
 if (!fs.readFileSync(path.join(root, 'assets', 'calc.js'), 'utf8').includes('function courseHandicap')) fail('calculator math missing Course Handicap calculation');
