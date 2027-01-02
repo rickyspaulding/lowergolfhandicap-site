@@ -1,8 +1,8 @@
 # Lower Golf Handicap
-> Free golf handicap calculator and putting tips to help golfers lower their handicap.
+> Weekly updates and simple tips on how to lower your golf handicap, from Ricky, a golfer who went from an 18.2 handicap to a 4 and is now a 7 working his way lower.
 
 ## Tools
-- [Free Golf Handicap Calculator](https://lowergolfhandicap.com/#calculator): estimates a Handicap Index from recent rounds using the World Handicap System method.
+- [Free Golf Handicap Calculator](https://lowergolfhandicap.com/golf-handicap-calculator/): estimates a Handicap Index from recent rounds using the World Handicap System method.
 - [Golf practice quiz](https://lowergolfhandicap.com/quiz/): 3 taps to find your weak spot, then one simple drill a week by email for 4 weeks.
 - [4-week drill plan](https://lowergolfhandicap.com/drill-plan.html): printable drills for putting, approach shots, driving, and penalties.
 
@@ -20,5 +20,5 @@
 - [How Long Should You Practice Putting Each Day?](https://lowergolfhandicap.com/how-long-should-you-practice-putting-each-day/)
 
 ## Also on this site
-- [Putting tips](https://lowergolfhandicap.com/blog/)
+- [Golf tips](https://lowergolfhandicap.com/blog/)
 - [Privacy](https://lowergolfhandicap.com/privacy/)
