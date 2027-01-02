@@ -11,7 +11,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20270101d">
+<link rel="stylesheet" href="/assets/site.css?v=20270101f">
 <script>document.documentElement.classList.add("js")</script>
 <style>
 .qz{width:min(560px,calc(100% - 32px));margin:28px auto 48px;font-size:1.15rem}
@@ -34,28 +34,31 @@
       <span class="word"><span class="word-main">Lower Golf</span><span class="word-sub">Handicap</span><span class="brand-tagline">From 18.2 toward scratch.</span></span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle-bars"></span><span class="sr">Menu</span></button>
-    <nav class="site-nav" id="site-nav" aria-label="Main"><a href="/#calculator">Calculator</a><a href="/blog/">Putting tips</a><a href="/drill-plan.html">Drill plan</a><a href="/#about">About</a></nav>
+    <nav class="site-nav" id="site-nav" aria-label="Main"><a href="/#weekly">Weekly updates</a>
+      <a href="/blog/">Golf tips</a>
+      <a href="/golf-handicap-calculator/">Calculator</a>
+      <a href="/#about">My story</a></nav>
   </div>
 </header>
 <main id="content" class="qz">
 <div id="plan"><h1>Your week 1 drill</h1></div>
 </main>
 <footer class="site-footer"><div class="wrap">
-  <p><strong>Lower Golf Handicap</strong> · <a href="/">Home</a> · <a href="/#calculator">Handicap calculator</a> · <a href="/privacy/">Privacy</a></p>
+  <p><strong>Lower Golf Handicap</strong> · <a href="/">Home</a> · <a href="/golf-handicap-calculator/">Handicap calculator</a> · <a href="/privacy/">Privacy</a></p>
   <p class="tiny">I'm a golfer, not a certified coach. Stop if anything hurts.</p>
 </div></footer>
 <script src="/assets/nav.js"></script>
-<script src="/assets/config.js?v=20270101d"></script>
-<script src="/assets/quiz.js?v=20270101d"></script>
+<script src="/assets/config.js?v=20270101f"></script>
+<script src="/assets/quiz.js?v=20270101f"></script>
 <script>
 (function () {
   'use strict';
   var Q = LGHQuiz, el = document.getElementById('plan'), a = null;
   try { a = JSON.parse(localStorage.getItem(Q.KEY) || 'null'); } catch (e) { a = null; }
-  if (!Q.valid(a)) { el.innerHTML = '<h1>Get your first drill</h1><p>It takes 3 quick taps.</p><a class="btn wide" href="/quiz/">Start</a>'; return; }
+  if (!(a && Q.PLANS[a.weak])) { el.innerHTML = '<h1>Get your first drill</h1><p>It takes 3 quick taps.</p><a class="btn wide" href="/quiz/">Start</a>'; return; }
   var d = Q.PLANS[a.weak].drills[0];
   el.innerHTML = '<h1>You\'re in. Here\'s week 1.</h1><section class="qz-box"><h2>' + d.name + '</h2><ol>' + d.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol><p><strong>Your score: ' + d.count + ', out of 10.</strong> Beat it next time.</p></section>' +
-    '<section class="qz-box"><h2>On the course</h2><p>' + Q.TIPS[a.club] + '</p></section>' +
+    (Q.TIPS[a.club] ? '<section class="qz-box"><h2>On the course</h2><p>' + Q.TIPS[a.club] + '</p></section>' : '') +
     '<p>Do the drill 3 or 4 times this week. Next week\'s drill will come by email.</p><p>Ricky</p>';
 })();
 </script>
