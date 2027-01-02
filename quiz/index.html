@@ -11,7 +11,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=20270101d">
+<link rel="stylesheet" href="/assets/site.css?v=20270101f">
 <script>document.documentElement.classList.add("js")</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Lower Golf Handicap">
@@ -42,19 +42,22 @@
       <span class="word"><span class="word-main">Lower Golf</span><span class="word-sub">Handicap</span><span class="brand-tagline">From 18.2 toward scratch.</span></span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle-bars"></span><span class="sr">Menu</span></button>
-    <nav class="site-nav" id="site-nav" aria-label="Main"><a href="/#calculator">Calculator</a><a href="/blog/">Putting tips</a><a href="/drill-plan.html">Drill plan</a><a href="/#about">About</a></nav>
+    <nav class="site-nav" id="site-nav" aria-label="Main"><a href="/#weekly">Weekly updates</a>
+      <a href="/blog/">Golf tips</a>
+      <a href="/golf-handicap-calculator/">Calculator</a>
+      <a href="/#about">My story</a></nav>
   </div>
 </header>
 <main id="content" class="qz">
 <div id="quiz"><h1>Golf practice quiz</h1><noscript><p>This quiz needs JavaScript. You can still use the <a href="/drill-plan.html">free drill plan</a>.</p></noscript></div>
 </main>
 <footer class="site-footer"><div class="wrap">
-  <p><strong>Lower Golf Handicap</strong> · <a href="/">Home</a> · <a href="/#calculator">Handicap calculator</a> · <a href="/privacy/">Privacy</a></p>
+  <p><strong>Lower Golf Handicap</strong> · <a href="/">Home</a> · <a href="/golf-handicap-calculator/">Handicap calculator</a> · <a href="/privacy/">Privacy</a></p>
   <p class="tiny">I'm a golfer, not a certified coach. Stop if anything hurts.</p>
 </div></footer>
 <script src="/assets/nav.js"></script>
-<script src="/assets/config.js?v=20270101d"></script>
-<script src="/assets/quiz.js?v=20270101d"></script>
+<script src="/assets/config.js?v=20270101f"></script>
+<script src="/assets/quiz.js?v=20270101f"></script>
 <script>
 (function () {
   'use strict';
@@ -81,6 +84,7 @@
       var c = window.LGH_CONFIG || {}, f = e.target, h = document.createElement('input');
       if (!/^https:\/\//.test(c.quizFormAction || '')) { location.href = '/my-plan/'; return; }
       h.type = 'hidden'; h.name = c.weakSpotFieldName; h.value = p.kit; f.appendChild(h);
+      if (c.sourceFieldName) { h = h.cloneNode(); h.name = c.sourceFieldName; h.value = 'Quiz'; f.appendChild(h); }
       f.action = c.quizFormAction; HTMLFormElement.prototype.submit.call(f);
     });
   }
